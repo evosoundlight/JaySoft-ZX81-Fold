@@ -1,6 +1,7 @@
 plugins { id 'com.android.application' }
 
-// ZX81 Fold 1.0 RC1: Android packaging only. Emulator HTML is frozen at v0.7h.
+// F03.7K1 latched KustomKeys candidate. Separate installation identity.
+// Native library is derived by the pinned build workflow; never package a fallback.
 android {
     namespace 'com.zx81fold.emulator'
     compileSdk 36
@@ -9,8 +10,16 @@ android {
         applicationId 'com.zx81fold.emulator'
         minSdk 26
         targetSdk 36
-        versionCode 100
-        versionName '1.0-rc1'
+        versionCode 101
+        versionName '1.0'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    // Historical experiment scripts remain in Git for archive/host tests.
+    // Only the current native page and its dependencies belong in the APK.
+    // index.html is still required as the frozen stock ROM source.
+    androidResources {
+        ignoreAssetsPattern = 'ch21-conditional-pn16.js:ch21-diagnostic-presentation.js:ch21-fold-preview.js:ch21-fold-test-recorder.js:ch21-glyph-candidates.js:ch21-provisional-source-publisher.js:ch21-relative-shift-window.js:ch21-video-ledger.js:ch21b-g3-row-state.js:ch21b-g3b-counter-candidates.js:ch21b-g3d-continuous-q29.js:ch21b-g3i-compact-same-source.js:ch21b-normal-render-feed.js:ch21b-presented-crt-provenance.js:ch26-rom-text-pilot.js:h7-shadow.js'
     }
 
     signingConfigs {
@@ -36,5 +45,14 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Refuse to package an Android shell with no authoritative native machine.
+tasks.named('preBuild').configure {
+    doFirst {
+        if (!file('src/main/jniLibs/arm64-v8a/libzx81machine.so').isFile()) {
+            throw new GradleException('Build the pinned native library first (F03.7D workflow).')
+        }
     }
 }

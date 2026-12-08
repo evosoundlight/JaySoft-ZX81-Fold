@@ -1,0 +1,6 @@
+JaySoft ZX81 Fold 1.0 (101)
+Signed source baseline 87e4ff5844767e7bb3f6b4092d049aa37b48106c
+Qualified runtime source 73d6a233b9d7bf9aaa2c8c5c7522c7e9bc8c23d2
+ROM SHA256 14ad84f4243efcd41587ff46ab932d11087043e8d455a1ed2a227b9657828dfa
+Native CPU upstream 7ef8776f637a6424ac615da64de6b968b06de791
+Soundbite SHA256 a75a04304083bb578e221d1276e91a421071bd4d703cb3401f5c57bf4e82ef7e

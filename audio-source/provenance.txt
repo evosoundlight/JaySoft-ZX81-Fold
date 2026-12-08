@@ -1,0 +1,5 @@
+v40 native EAR artifact 16103358937
+Source WAV SHA256 b86e7fe4f37b5c295e6e979c1afa0184acb337d18ca25a6666b4b5e11ec25650
+First active sample 120000
+120000 samples at 24000Hz
+Raw segment SHA256 95b8a7eaa01d21a3a2b68bb22439cc21cf11b51a530df2034d380af4888cba0d

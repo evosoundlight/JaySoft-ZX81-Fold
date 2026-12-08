@@ -1,83 +1,23 @@
-ZX81 Fold
+# JaySoft ZX81 Fold 1.0
 
 A little computer from 1981, reborn for Android.
 
-ZX81 Fold is a free, open-source Sinclair ZX81 emulator for Android, developed by JaySoft.
+A free, open-source, independent Sinclair ZX81 emulator by Jason Barber / JaySoft. It runs a native functional Z80/ZX81 machine, the original improved 8 KiB BASIC ROM and permanent 16 KiB RAM, with composite-derived video. Developed and tested primarily on the Samsung Galaxy Fold.
 
-Originally conceived for a Samsung Galaxy Fold, the project recreates the experience of using Sir Clive Sinclair's iconic home computer, complete with its original BASIC ROM, ZX81-inspired keyboard, cassette storage and wonderfully imperfect television display.
+## Features
+- Original keyboard, adjustable screen/keyboard divider and programmable KustomKeys.
+- Original, warm, aged and green CRT appearance, zoom, bloom, blur and flicker controls.
+- DataKorder with real Normal EAR loading and ROM-driven MIC saving; Turbo LOAD accelerates transfer, Turbo SAVE is unthrottled. The cosmetic Turbo soundbite comes from our own native EAR capture.
+- BASIC Workshop: read, edit, copy/paste, syntax feedback, write and .P export.
+- Offline operation, no accounts, advertising or network permission. Android system document picker for programs; local settings.
 
-Built for nostalgia, curiosity and the simple pleasure of making old technology come alive again.
+## Installation
+Install the official signed ARM64 APK (Android 8/API 26 or newer; a compatible WebView is required). Export saved programs before uninstalling or resetting. The original official RC1 signing certificate is retained; official version code 101 supersedes RC1 code 100. A debug/local build uses a different certificate or is unsigned and cannot replace the official installation without appropriate signing.
 
-Features
+## Scope and limitations
+Stock 16K software, not optional hardware expansions. Tested programs include BASIC, 3D Monster Maze, Odyssey Invaders, Celebration, Manic Miner and representative plotting programs. Programs and games are not supplied. Extreme narrow layouts may squeeze key legends; foldable/tablet-sized screens are the intended experience, with tablet and broader Android device coverage not exhaustively tested. Actual speed varies; FAST calculations may leave a blank screen. RAM is lost on process termination or RESET. Keep screen awake applies in the foreground only.
 
-- Authentic ZX81 emulation — Z80 processor emulation, genuine Sinclair BASIC ROM and 16K RAM configuration.
-- ZX81-inspired 40-key keyboard — responsive touchscreen buttons arranged in the original ZX81 configuration, with recreated BASIC keywords, functions, legends and graphics symbols. The current keyboard uses individual, slightly rounded rectangular keys rather than the original one-piece membrane design.
-- Virtual cassette recorder — load and save ZX81 programs through a retro-inspired datacorder interface. 
-- Four display presets — Original, Warm CRT, Aged CRT and Green Screen.
-- Adjustable CRT effects — live phosphor bloom and blur controls, with independently remembered settings.
-- Foldable-friendly interface — responsive display and keyboard layouts, including an adjustable screen/keyboard divider.
-- Offline operation — no account, advertisements or internet connection required to use the emulator.
-- Hands-on workshop — a substantial workshop experience that brings the project to life and gives users a closer look at how the emulator, interface and retro-computing experience were developed.
+## Source, credits and privacy
+See BUILDING.md, COPYRIGHT-AND-LICENCES.md, LICENSE and ROM-SOURCE. No telemetry or network access; local keyboard/display preferences, temporary RAM and user-selected files only. VIBRATE permission supports keyboard feedback. This is an unofficial independent project, not affiliated with Sinclair, Nine Tiles or third-party authors.
 
-Release 1.0 RC1
-
-This is our first release candidate, developed and tested primarily on a Samsung Galaxy Fold.
-
-BASIC, cassette operations, keyboard functions and several original 16K games have been successfully tested, including 3D Monster Maze.
-
-Compatibility with other Android devices is one of the main objectives of this initial community release.
-
-Installation
-
-1. Download the signed APK from the GitHub Releases section when available.
-2. Open the APK on your Android device.
-3. Allow installation from your chosen file manager if Android requests permission.
-4. Launch ZX81 Fold and enjoy!
-
-Note: An existing debug-signed installation may need to be removed before installing this release. Export any saved programs first.
-
-Community testing
-
-We welcome feedback from Sinclair enthusiasts, original ZX81 owners and anyone interested in retro computing.
-
-We're particularly interested in display scaling, keyboard usability, compatibility with original ZX81 BASIC programs and performance on different Android devices.
-
-Please report issues through GitHub Issues, including your Android device model and version.
-
-Future development
-
-Potential improvements include a landscape display mode featuring a faithful recreation of the original Sinclair ZX81 membrane keyboard, further interface refinements and expanded device compatibility.
-
-These are development ideas rather than features included in RC1.
-
-Our immediate priority is stability, authenticity of emulation and feedback from early testers.
-
-A little background
-
-This project began with a simple thought: wouldn't it be wonderful to turn a modern folding smartphone into the Sinclair ZX81 I remembered from childhood?
-
-My original ZX81 didn't survive my curiosity. I dismantled it as a boy, determined to understand what was happening inside.
-
-More than forty years later, that same curiosity led to ZX81 Fold.
-
-What began as a personal experiment has become something I'd love to share with the people who remember these remarkable little machines.
-
-JaySoft — Established 2026.
-
-Credits and licensing
-
-ZX81 Fold incorporates software and technology developed by others, whose contributions are gratefully acknowledged.
-
-- ZX84 emulator engine: Damien Guard — MIT licence.
-- Sinclair ZX81 BASIC ROM: Originally developed by Nine Tiles; redistributed subject to its documented GPL permissions.
-- JaySoft original contributions: GNU General Public License, version 2 or later.
-
-Relevant licence notices and corresponding source material are provided with the release.
-
-ZX81 Fold is an independent enthusiast project and is not affiliated with or endorsed by Sinclair or its rights holders.
-
----
-
-Made with curiosity, persistence and a great deal of affection for the early days of home computing.
-
-JaySoft © 2026
+JaySoft © 2026. Persevere — you'll find it's worth it!

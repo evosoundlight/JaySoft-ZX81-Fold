@@ -118,7 +118,39 @@ body.tape-open #app{filter:blur(5px) brightness(.32);transform:scale(.984);trans
 #recStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%;color:#e6e4d3}
 .rec-status-row{display:flex;align-items:center;justify-content:space-between;margin:10px 2px;gap:8px;font-size:11px;font-weight:800;color:#383a3a}
 .status-prompt{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sound-toggle{border:0;padding:3px 8px;border-radius:4px;background:#34383b;color:#f4f2eb;font-size:11px;font-weight:900;cursor:pointer}
+.tape-recorder{background:linear-gradient(145deg,#3a352c,#24211d 44%,#1b1916);color:#e3d5b7;border:2px solid #6d6251;box-shadow:0 32px 90px #000b,0 0 0 4px #151412,inset 0 1px 2px #9d8d72}
+.tape-recorder:before{border-color:#8f806045}
+.rec-logo{display:flex;align-items:baseline;gap:clamp(5px,.9vw,15px);white-space:nowrap;letter-spacing:-.045em;line-height:1}
+.rec-logo strong{font:bold clamp(21px,3.1vw,45px)/1 Arial,sans-serif;display:inline-block;flex-shrink:0;width:4.485em;line-height:1}
+.rec-logo .jaysoft-wordmark{display:inline-block;width:100%;height:auto;vertical-align:-.16em;pointer-events:none}
+.rec-logo span{font:500 clamp(12px,1.65vw,25px)/1 Arial,sans-serif;color:#d7c6a3;letter-spacing:-.025em;margin-left:0}
+.speaker-face{background:linear-gradient(155deg,#d8cdb6,#a79a82);border-color:#756751}
+.speaker-grill{background:radial-gradient(circle,#29261f 1.5px,transparent 1.9px) 0 0/7px 7px,linear-gradient(#c7b99e,#a5977d)}
+.rec-status-row{color:#d7c6a3;flex-wrap:wrap}
+.tape-volume{display:inline-flex;align-items:center;gap:6px;color:#d7c6a3;font:700 11px/1 monospace;flex-shrink:0}
+.tape-volume output{min-width:3ch;text-align:right;font:700 11px/1 monospace}
+.tape-speed-panel{display:flex;align-items:center;gap:12px;padding:5px 9px;margin:6px 0;border-radius:4px;background:#22201b;border:1px solid #6c604c;color:#d7c6a3;font:700 11px/1 monospace}
+.speed-switch{flex:1;min-width:0;max-width:230px;margin-left:auto}
+#tapeSpeed{appearance:none;-webkit-appearance:none;display:block;box-sizing:border-box;width:100%;height:35px;margin:0;border:2px solid #887f6e;border-radius:3px;padding:0 3px;background:linear-gradient(#b4aa95,#7b7364);cursor:pointer;touch-action:pan-y}
+#tapeSpeed::-webkit-slider-runnable-track{height:24px;background:#141310;box-shadow:inset 0 2px 5px #000;border-radius:2px}
+#tapeSpeed::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:30px;height:31px;margin-top:-3px;border:1px solid #55534a;border-radius:3px;background:repeating-linear-gradient(0deg,#121210 0 3px,#525047 3px 5px);box-shadow:0 2px 5px #000,inset 0 1px 1px #b0a795}
+#tapeSpeed:focus-visible{outline:2px solid #e4b665;outline-offset:3px}
+.speed-legend{display:flex;justify-content:space-between;padding:4px 6px 0;font:700 10px/1 monospace}
+.rec-footer,.rec-footer b,.transport-caption{color:#c6b99b!important}
+.tape-zip-picker{box-sizing:border-box;width:min(90vw,560px);max-height:80dvh;overflow:auto;background:#27241f;color:#e2d5b9;border:2px solid #867963;border-radius:9px;padding:16px;box-shadow:0 12px 40px #000a;font-family:Arial,sans-serif}
+.tape-zip-picker::backdrop{background:#000b}
+.tape-zip-picker h3{font-size:15px;margin:0 0 12px;letter-spacing:1px}
+.tape-zip-list{display:grid;gap:8px;margin-bottom:12px}
+.tape-zip-picker button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px;text-align:left;border:1px solid #8b7c63;border-radius:5px;background:#38342c;color:#f3e7cf;font-size:14px;white-space:normal;cursor:pointer}
+.tape-zip-picker button strong{flex-shrink:0;min-width:4ch;color:#ff9b53}
+.tape-zip-picker button span{overflow-wrap:anywhere}
+
+.roller-slot{display:flex;align-items:center;width:104px;height:32px;padding:0 4px;border:1px solid #887963;border-radius:4px;background:linear-gradient(#0b0a08,#36312a);box-shadow:inset 0 2px 4px #000}
+#tapeVolume{appearance:none;-webkit-appearance:none;width:100%;margin:0;height:26px;background:transparent;cursor:pointer;touch-action:pan-y}
+#tapeVolume::-webkit-slider-runnable-track{height:18px;border-radius:2px;background:repeating-linear-gradient(90deg,#27251f 0 1px,#736b58 1px 2px,#27251f 2px 5px);box-shadow:inset 0 2px 4px #000}
+#tapeVolume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-3px;border:1px solid #877c66;border-radius:4px;background:repeating-linear-gradient(90deg,#20201d 0 2px,#4d4b42 2px 4px);box-shadow:0 2px 4px #000,inset 0 1px 2px #aaa}
+#tapeVolume:focus-visible{outline:2px solid #e4b665;outline-offset:3px}
+@media(max-width:420px){.rec-logo strong{font-size:21px}.rec-logo span{font-size:12px}.roller-slot{width:86px}}
 .tape-source-row{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .source-btn{border:1px solid #686a66;background:linear-gradient(#d8d8cf,#999b98);box-shadow:0 2px 1px #555e5f;color:#1c2325;border-radius:5px;padding:10px 6px;font-size:clamp(10px,1.6vmin,14px);font-weight:900;cursor:pointer;letter-spacing:.4px}
 .source-btn:active{transform:translateY(2px);box-shadow:none}
@@ -141,7 +173,7 @@ body.tape-open #app{filter:blur(5px) brightness(.32);transform:scale(.984);trans
 .paste-actions button{padding:11px 14px;border-radius:5px;border:0;font-weight:900;cursor:pointer;background:#333a3e;color:#fff}
 .paste-actions button.primary{background:#df842d;color:#1d1d1d}
 @media (max-height:650px){.tape-recorder{max-height:95dvh}.speaker-face{height:115px}.speaker-grill{inset:8px 9px 25px}.cassette-glass{height:122px}.tape-reel{width:60px;height:60px}.transport-key{min-height:56px}.rec-footer{margin-top:5px}}
-@media(max-width:510px){.tape-recorder{width:min(98vw,600px)}.rec-logo span{display:none}.tape-source-row{gap:4px}.source-btn{font-size:10px}.transport-key{font-size:9px}.transport-key .tiny{font-size:7px}}
+@media(max-width:510px){.tape-recorder{width:min(98vw,600px)}.rec-logo span{display:inline;font-size:clamp(10px,3vw,16px)}.tape-source-row{gap:4px}.source-btn{font-size:10px}.transport-key{font-size:9px}.transport-key .tiny{font-size:7px}}
 
 
 /* Cassette titles are automatically determined on import or REC. */
@@ -341,7 +373,7 @@ html[data-crt="green"] .bezel::after{opacity:.24;animation:crtScanDrift 7s linea
 <div id="tapeOverlay" class="tape-overlay" aria-hidden="true">
   <div class="tape-recorder" role="dialog" aria-modal="true" aria-label="Virtual cassette recorder">
     <div class="rec-topline">
-      <div class="rec-logo">SlimLine <span>ZX81 PROGRAM RECORDER</span></div>
+      <div class="rec-logo" aria-label="JaySoft DataKorder"><strong><img class="jaysoft-wordmark" src="jaysoft-wordmark.svg" alt="JaySoft" draggable="false"></strong><span>DataKorder</span></div>
       <button class="rec-close" id="tapeClose">RETURN TO ZX81 ✕</button>
     </div>
     <div class="speaker-face" aria-hidden="true">
@@ -364,8 +396,9 @@ html[data-crt="green"] .bezel::after{opacity:.24;animation:crtScanDrift 7s linea
     </div>
     <div class="rec-status-row">
       <span class="status-prompt" id="recPrompt">INSERT A PROGRAM, THEN PRESS PLAY TO LOAD</span>
-      <button class="sound-toggle" id="tapeSound" aria-label="Toggle tape sound">SOUND ON</button>
+      <label class="tape-volume"><span>VOL</span><span class="roller-slot"><input id="tapeVolume" type="range" min="0" max="100" step="1" value="65" aria-label="Cassette monitor volume"></span><output id="tapeVolumeReadout" for="tapeVolume">65</output></label>
     </div>
+    <div class="tape-speed-panel"><label for="tapeSpeed">TAPE SPEED</label><div class="speed-switch"><input id="tapeSpeed" type="range" min="0" max="3" step="1" value="1" aria-label="Tape speed" aria-valuetext="4 times"><div class="speed-legend" aria-hidden="true"><span>1×</span><span>4×</span><span>16×</span><span>MAX</span></div></div></div>
     <div class="tape-source-row">
       <button class="source-btn" id="tapeChoose">▣ INSERT PROGRAM / ZIP</button>
       <button class="source-btn" id="workshopOpen">✎ BASIC WORKSHOP · COPY / PASTE</button>
@@ -379,7 +412,7 @@ html[data-crt="green"] .bezel::after{opacity:.24;animation:crtScanDrift 7s linea
       <button class="transport-key" id="tapePause"><span class="symbol">Ⅱ</span>PAUSE<span class="tiny">HOLD</span></button>
     </div>
     <div class="meter"><span id="tapeLevel"></span></div>
-    <div class="rec-footer"><span>ZX81 FOLD · DATACORDER <b>v0.7d TEST</b></span><span>REAL .P LOAD / SAVE • AUTHENTIC SOUND</span></div>
+    <div class="rec-footer"><span>JAYSOFT · DATAKORDER <b>EAR TEST</b></span><span>REAL .P LOAD / SAVE • AUTHENTIC SOUND</span></div>
     <input id="tapeFile" type="file" accept=".p,.81,.p81,.zip,.ZIP" hidden>
   </div>
 </div>
@@ -536,6 +569,22 @@ html[data-crt="green"] .bezel::after{opacity:.24;animation:crtScanDrift 7s linea
   },8500);
 })();
 </script>
+<script src="h7-shadow.js"></script>
+<script src="custom-keys.js"></script>
+<!-- C21.2I separately installable diagnostic-only source path; no production H7 changes -->
+<script src="ch21-video-ledger.js"></script>
+<script src="ch21-glyph-candidates.js"></script>
+<script src="ch21-provisional-source-publisher.js"></script>
+<script src="ch21b-normal-render-feed.js"></script>
+<script src="ch21b-presented-crt-provenance.js"></script>
+<script src="ch21b-g3-row-state.js"></script>
+<script src="ch21b-g3b-counter-candidates.js"></script>
+<script src="ch21b-g3d-continuous-q29.js"></script>
+<script src="ch21b-g3i-compact-same-source.js"></script>
+<script src="ch21-diagnostic-presentation.js"></script>
+<script src="ch21-fold-test-recorder.js"></script>
+<script src="ch26-rom-text-pilot.js"></script>
+<script src="ch21-fold-preview.js"></script>
 <script id="zx81-main-script">
 // ZX84 subset bundled unchanged from its TypeScript source (transpiled to CommonJS modules).
 const ZX84_LIB = (function(){
@@ -561,7 +610,7 @@ const constants_ts_1 = require("./constants.ts");
 const WHITE = 0xffffffff;
 const BLACK = 0xff000000;
 const PSEUDO_HIRES_ROW_BYTES = 32;
-const PSEUDO_HIRES_MAX_ROWS = 192;
+const PSEUDO_HIRES_MAX_ROWS = constants_ts_1.ZX8X_SCREEN_HEIGHT;
 const PSEUDO_HIRES_TEXT_MAX_ROWS = 64;
 // A normal ZX81 scanline is 207T. Software-only hi-res rows are accepted only
 // when their 32 display M1 fetches are contiguous 4T NOP cycles and bracketed
@@ -608,6 +657,73 @@ const MEMOTECH_PIXEL_BYTES = 31;
 const QUICKSILVA_RAM = 0xa000;
 const MEMOTECH_ROM_SOURCE = 'https://raw.githubusercontent.com/charlierobson/EightyOne/master/Source/ROMs/Graphics/memotechhrg.rom';
 const QUICKSILVA_ROM_SOURCE = 'https://raw.githubusercontent.com/charlierobson/EightyOne/master/Source/ROMs/Graphics/quicksilvahires.rom';
+/** CH24: standard ZX81 tape waveform, driven solely by emulated CPU T-states.
+ *  3.25 MHz: 975T per wave, 4225T inter-bit silence. Half-wave rounding
+ *  alternates 488/487T. The filename is ZX81 encoded, not part of a .P file.
+ *  No CPU stepping, memory writes, wall-clock timers or audio side effects. */
+class Zx81EarTransport {
+    constructor(data, name, startT, leaderT) {
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let bytes;
+        if (name instanceof Uint8Array) {
+            if (!name.length || name.length > 128 || !(name[name.length-1]&128) ||
+                name.subarray(0,-1).some(v=>v&128))
+                throw Error('Invalid ZX81 tape filename header');
+            bytes = name.slice();
+        } else {
+            const filename = String(name).toUpperCase();
+            if (!/^[A-Z0-9 ]{1,127}$/.test(filename))
+                throw Error('EAR filename must contain 1–127 ZX81 letters, digits or spaces');
+            bytes = Array.from(filename, c => c === ' ' ? 0 : 28 + chars.indexOf(c));
+            bytes[bytes.length - 1] |= 0x80;
+        }
+        const starts = [], lengths = [];
+        let t = startT + leaderT;
+        for (const part of [bytes, data]) {
+            for (const byte of part) {
+                for (let mask = 128; mask; mask >>= 1) {
+                    const burst = (byte & mask ? 9 : 4) * 975;
+                    starts.push(t);
+                    lengths.push(burst);
+                    t += burst + 4225;
+                }
+            }
+        }
+        this.starts = Float64Array.from(starts);
+        this.lengths = Uint16Array.from(lengths);
+        this.endT = t;
+        this.stopped = false;
+        this.index = 0;
+    }
+    levelAt(t) {
+        if (this.stopped || t < this.starts[0] || t >= this.endT) return 0;
+        let i = this.index;
+        if (t < this.starts[i] || t >= this.starts[i] + this.lengths[i] + 4225) {
+            let lo = 0, hi = this.starts.length;
+            while (lo + 1 < hi) {
+                const mid = (lo + hi) >>> 1;
+                if (this.starts[mid] <= t) lo = mid;
+                else hi = mid;
+            }
+            this.index = i = lo;
+        }
+        const delta = t - this.starts[i];
+        return delta < this.lengths[i] && delta % 975 < 488 ? 1 : 0;
+    }
+}
+'use strict';
+/* Conditional Ferranti logical-event prototype, not electrical certification. */
+class C2515LineClock {
+  constructor(t=0,period=207){this.period=period;this.reset(t);}
+  reset(t){this.t=t;this.origin=t;this.next=t+this.period;this.line=1;this.enabled=false;this.nmi=1;this.pending=false;this.frame=null;this.row=null;this.released=false;this.edges={wrap:0,read:0,enable:0};this.services=0;this.coalesced=0;this.collisions=0;this.lastEdge=null;}
+  updatePin(t,cause){const next=!(this.line&&this.enabled)?1:0;if(this.nmi===1&&next===0){this.edges[cause]++;if(this.pending)this.coalesced++;this.pending=true;this.lastEdge={t,cause};}this.nmi=next;}
+  rise(t,cause){if(!this.line&&this.frame===0&&this.row!==null)this.row=(this.row+1)&7;this.line=1;this.updatePin(t,cause);}
+  advance(t){if(t<this.t)throw Error('clock rewind');while(this.next<=t){if(this.line){this.line=0;this.updatePin(this.origin+16,'wrap');}this.origin=this.next;this.next+=this.period;this.rise(this.origin,'wrap');}if(this.line&&t>=this.origin+16){this.line=0;this.updatePin(this.origin+16,'wrap');}this.t=t;}
+  read(t,port){this.advance(t);if(!this.enabled&&!(port&1)){this.frame=1;this.row=0;this.released=false;}this.rise(t,'read');this.origin=t;this.next=t+this.period;}
+  write(t,enabled){this.advance(t);this.frame=0;if(this.row!==null)this.released=true;this.enabled=enabled;this.updatePin(t,'enable');}
+  consume(){if(!this.pending)return false;this.pending=false;this.services++;return true;}
+  snapshot(){return {t:this.t,origin:this.origin,next:this.next,line:this.line,nmi:this.nmi,enabled:this.enabled,pending:this.pending,row:this.released?this.row:null,frame:this.frame,edges:{...this.edges},services:this.services,coalesced:this.coalesced,collisions:this.collisions,lastEdge:this.lastEdge};}
+}
 class Zx8xMachine extends base_machine_ts_1.BaseMachine {
     get audioChip() { return this.ay; }
     constructor(model, display = null) {
@@ -626,6 +742,21 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.frame = new Uint8Array(constants_ts_1.ZX8X_SCREEN_WIDTH * constants_ts_1.ZX8X_SCREEN_HEIGHT * 4);
         this.frame32 = new Uint32Array(this.frame.buffer);
         this.nmiEnabled = false;
+        this.lineClock = new C2515LineClock(this.cpu.tStates);
+        // C25.17 diagnostic only: WAIT sample inside NMI machine cycles.
+        if (model === 'zx81') this.cpu.nmiWaitSample = (sampleT) => {
+            const clock=this.lineClock;
+            clock.advance(sampleT);
+            if(clock.nmi!==0 || this.cpu.halted) return 0;
+            const releaseT=clock.origin+16;
+            const waits=releaseT-sampleT;
+            if(waits<=0)throw Error('WAIT sample outside asserted pulse');
+            clock.advance(releaseT);
+            return waits;
+        };
+        this.nextLineT = this.cpu.tStates;
+        this.nextFrameT = this.cpu.tStates + constants_ts_1.ZX8X_T_PER_FRAME;
+        this.frameInProgress = false;
         this.memotechMode = 0;
         this.quickSilvaMode = false;
         this.m1ReadPending = false;
@@ -635,6 +766,9 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         /** The ROM carries the stock LOAD/SAVE routines we trap (null = none). */
         this.tapeRom = null;
         this.lastTapeStatus = '';
+        this.earTransport = null;
+        this.earLoadActive = false;
+        this.earLoadResult = null;
         this.pseudoHiresRow = new Uint8Array(PSEUDO_HIRES_ROW_BYTES);
         this.pseudoHiresBuilding = new Uint8Array(PSEUDO_HIRES_ROW_BYTES * PSEUDO_HIRES_MAX_ROWS);
         this.pseudoHiresFrame = new Uint8Array(PSEUDO_HIRES_ROW_BYTES * PSEUDO_HIRES_MAX_ROWS);
@@ -642,6 +776,7 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.pseudoHiresFrameWidths = new Uint8Array(PSEUDO_HIRES_MAX_ROWS);
         this.pseudoHiresTextBuilding = new Uint8Array(PSEUDO_HIRES_ROW_BYTES * PSEUDO_HIRES_TEXT_MAX_ROWS);
         this.pseudoHiresTextFrame = new Uint8Array(PSEUDO_HIRES_ROW_BYTES * PSEUDO_HIRES_TEXT_MAX_ROWS);
+        this.pseudoHiresPairedText = new Uint8Array(PSEUDO_HIRES_ROW_BYTES * PSEUDO_HIRES_TEXT_MAX_ROWS);
         this.pseudoHiresRunLength = 0;
         this.pseudoHiresRunValid = false;
         this.pseudoHiresRunIsText = false;
@@ -657,6 +792,11 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.pseudoHiresFrameRows = 0;
         this.pseudoHiresTextBuildingRows = 0;
         this.pseudoHiresTextFrameRows = 0;
+        this.pseudoHiresMainStartT = -1;
+        this.pseudoHiresTextStartT = -1;
+        this.pseudoHiresPublishedTextStartT = -1;
+        this.pseudoHiresPublishedTextEndT = -1;
+        this.pseudoHiresPairedTextRows = 0;
         this.pseudoHiresLastSyncT = -1;
         this.pseudoHiresLastCommittedRowT = -1;
         this.pseudoHiresLastTextRowT = -1;
@@ -705,6 +845,7 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
                         break;
                     }
             }
+            if(m1 && this._nativeM1 && this._nativeM1.pc === addr) this._nativeM1.returned=value;
             return value;
         };
         this.cpu.write8 = (addr, value) => {
@@ -724,12 +865,15 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.cpu._contendAccurate = () => { };
         this.cpu.contend = () => { };
         this.cpu.portInHandler = (port) => {
+            if (this.model === "zx81") { this.lineClock.read(this.cpu.tStates,port); this.nextLineT=this.lineClock.next; }
             if (this.memory.hasMemotechHrg && (port & 0xff) === 0x5f) {
                 this.memotechMode = (port >> 8) & 0xff;
                 return 0xff;
             }
             this.activity.kbdReads++;
-            const value = 0x60 | this.keyboard.read((port >> 8) & 0xff);
+            const ear = this.model === 'zx81' && (port & 1) === 0 &&
+                this.earTransport && this.earTransport.levelAt(this.cpu.tStates) ? 0x80 : 0;
+            const value = ear | 0x60 | this.keyboard.read((port >> 8) & 0xff);
             if (this.portWatchpoints.has(port & 0xffff) && this.portWatchHit === null)
                 this.portWatchHit = { port: port & 0xffff, value, dir: 'in' };
             return value;
@@ -742,6 +886,7 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
                     this.nmiEnabled = true;
                 else if (low === 0xfd)
                     this.nmiEnabled = false;
+                this.lineClock.write(this.cpu.tStates,this.nmiEnabled); this.nextLineT=this.lineClock.next;
             }
             if (this.portWatchpoints.has(port & 0xffff) && this.portWatchHit === null)
                 this.portWatchHit = { port: port & 0xffff, value: value & 0xff, dir: 'out' };
@@ -760,6 +905,14 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
             }
             finally {
                 this.m1ReadPending = false;
+                // H7.4: dispatch *after* the authentic Z80 step, equivalent to
+                // the legacy passive observer, without wrapping read8/step.
+                if(this.nativeM1Listener){
+                    const f=this._nativeM1;this._nativeM1=null;
+                    if(f&&f.returned!==null)this.nativeM1Listener({t:f.t,pc:f.pc,i:f.i,
+                      cpuHalted:f.cpuHalted,kind:f.cpuHalted?'halt_repeat':'opcode',
+                      raw:f.raw,returned:f.returned});
+                }
             }
         };
     }
@@ -774,6 +927,28 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
     get awaitingTapeLoad() {
         const map = this.tapeRom;
         return map !== null && this.cpu.pc >= map.loadFrom && this.cpu.pc < map.loadTo;
+    }
+    /** Opt-in EAR route. Caller enters original ROM LOAD before pressing PLAY.
+     *  Default 5s leader matches a normal cassette; short leaders are useful
+     *  in deterministic tests. Only standard contiguous .P images accepted. */
+    startEarLoad(data, name = 'Z', leaderT = 16250000) {
+        if (this.model !== 'zx81' || !this.awaitingTapeLoad || this.earLoadActive)
+            throw Error('EAR requires the stock ZX81 ROM waiting for LOAD');
+        if (!Number.isSafeInteger(leaderT) || leaderT < 65000)
+            throw Error('EAR leader must be at least 65000 T-states');
+        if (!(data instanceof Uint8Array) || data.length < 13 ||
+            data.length > this.memory.ramSize - 9 ||
+            (data[11] | (data[12] << 8)) !== 0x4009 + data.length)
+            throw Error('EAR requires a standard .P image matching E_LINE and installed RAM');
+        this.earTransport = new Zx81EarTransport(data, name, this.cpu.tStates, leaderT);
+        this.earLoadActive = true;
+        this.earLoadResult = null;
+        return this.earTransport.endT;
+    }
+    stopEarLoad() {
+        // Silence the physical input; let the original ROM handle timeout or BREAK.
+        // Keep the trap inhibited until ROM exit, so STOP cannot silently bulk-load.
+        if (this.earTransport) this.earTransport.stopped = true;
     }
     tapeStatus(msg) {
         if (msg === this.lastTapeStatus)
@@ -829,18 +1004,10 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         }
         for (let i = 0; i < program.data.length; i++)
             this.memory.writeByte(map.base + i, program.data[i]);
-        // ZX81: the cassette routines run with video NMIs disabled. A .P image
-        // restores CDFLAG bit 7 (SLOW requested), but the physical NMI latch is
-        // still off. If we jump into SLOW/FAST with bit 7 already set, the ROM
-        // thinks display is active and skips OUT (FE), leaving the editor stuck
-        // at 04CF waiting for its next display interrupt. Clear just the mode
-        // bookkeeping bit so ROM $0207 re-enables the NMI itself. Crucially do
-        // NOT force NMI or fabricate CPU registers here.
-        if (this.model === 'zx81') {
-            const flag = this.memory.readByte(ZX81_CDFLAG);
-            if (flag & 0x80)
-                this.memory.writeByte(ZX81_CDFLAG, flag & 0x7f);
-        }
+        // CH21 diagnostic candidate: keep every saved .P byte unchanged,
+        // including CDFLAG. The stock ROM ($0207) decides SLOW/FAST from
+        // its original software flags, and OUT FE/FD controls the separate
+        // hardware NMI latch. This change is reversible, not yet promoted.
         this.cpu.pc = map.resume;
         this.lastTapeStatus = '';
         this.tapeStatus(`Loaded "${program.name}" (${program.data.length} bytes)`);
@@ -967,6 +1134,14 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
     reset() {
         this.stop();
         this.cpu.reset();
+        this.lineClock.reset(this.cpu.tStates);
+        this.nextLineT = this.cpu.tStates;
+        this.nextFrameT = this.cpu.tStates + constants_ts_1.ZX8X_T_PER_FRAME;
+        this.frameInProgress = false;
+        this.displayFetched = false;
+        this.earTransport = null;
+        this.earLoadActive = false;
+        this.earLoadResult = null;
         this.memory.reset();
         this.keyboard.reset();
         this.nmiEnabled = false;
@@ -985,58 +1160,80 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
     framePixels() { return this.frame; }
     inTurbo() { return this.turbo; }
     runFrame() {
-        this.activity.kbdReads = 0;
-        const lineT = constants_ts_1.ZX8X_T_PER_FRAME / constants_ts_1.ZX8X_LINES_PER_FRAME;
-        let lineEnd = this.cpu.tStates;
-        let lastAudio = this.cpu.tStates;
-        let broke = false;
-        for (let line = 0; line < constants_ts_1.ZX8X_LINES_PER_FRAME; line++) {
-            lineEnd += lineT;
-            if (this.model === 'zx81' && this.nmiEnabled)
-                this.cpu.nmi();
-            while (this.cpu.tStates < lineEnd) {
-                if (this.breakpoints.has(this.cpu.pc)) {
-                    this.breakpointHit = this.cpu.pc;
-                    broke = true;
-                    break;
-                }
-                if (this.onTrap?.(this.cpu.pc)) {
-                    broke = true;
-                    break;
-                }
-                const tapeRom = this.tapeRom;
-                if (tapeRom !== null) {
-                    const pc = this.cpu.pc;
-                    if (pc === tapeRom.load || pc === tapeRom.loadWait || pc === tapeRom.save)
-                        this.serviceTapeTrap(tapeRom, pc);
-                }
-                // EI suppresses interrupts for one instruction; step() itself resets
-                // and re-arms eiDelay per-instruction (see core.ts), so a plain
-                // post-step check is enough here.
-                this.cpu.step();
-                // /INT is wired to A6. During each M1 refresh the low address byte
-                // carries R, so the line is low when the instruction's final refresh
-                // address (R before its increment) has bit 6 clear. The ROM loads R
-                // so this happens exactly 207T after each scanline starts, however
-                // short the (collapsed) display row is — the CPU just HALTs until
-                // then. The Z80 samples the level at the end of every instruction.
-                // (R-1 is the last refresh for every instruction except LD R,A, which
-                // software always follows with EI, whose one-instruction delay hides it.)
-                if (this.cpu.iff1 && !this.cpu.eiDelay && ((this.cpu.r - 1) & 0x40) === 0)
-                    this.cpu.interrupt();
-                const elapsed = this.cpu.tStates - lastAudio;
-                if (!this.turbo && elapsed > 0) {
-                    this.mixer.accumulate(0, elapsed);
-                    this.mixer.generateSamples(this.audio, null, false);
-                    lastAudio = this.cpu.tStates;
-                }
-            }
-            if (broke)
-                break;
-        }
+        // A host frame is an execution budget, not a ULA clock reset.
+        // Resume a partially executed frame at its original deadline.
+        if (this.cpu.tStates >= this.nextFrameT)
+            this.nextFrameT += (Math.floor((this.cpu.tStates - this.nextFrameT) / constants_ts_1.ZX8X_T_PER_FRAME) + 1) * constants_ts_1.ZX8X_T_PER_FRAME;
+        if (!this.frameInProgress) this.activity.kbdReads = 0;
+        this.frameInProgress = true;
+        if (!this.runToT(this.nextFrameT))
+            return;
         this.renderCurrentVideo();
         this.displayFetched = false;
+        this.frameInProgress = false;
         this.needsDisplay = true;
+    }
+    /** Advance whole CPU operations to an absolute emulated-time budget.
+     *  Retain the nominal line schedule across every host call. The 207T
+     *  period and instruction-boundary NMI delivery are existing model
+     *  assumptions, not new electrical LINE-SYNC/WAIT certification. */
+    runToT(deadline) {
+        if (!Number.isSafeInteger(deadline) || deadline < 0)
+            throw Error('Invalid emulated-time deadline');
+        let lastAudio = this.cpu.tStates;
+        while (this.cpu.tStates < deadline) {
+            if (this.breakpoints.has(this.cpu.pc)) {
+                this.breakpointHit = this.cpu.pc;
+                return false;
+            }
+            if (this.onTrap?.(this.cpu.pc))
+                return false;
+            if (this.model === 'zx81') {
+                this.lineClock.advance(this.cpu.tStates); this.nextLineT=this.lineClock.next;
+                if (this.lineClock.pending && this.lineClock.lastEdge.t < this.cpu.tStates && this.lineClock.consume()) {
+                    this.cpu.nmi();
+                    const elapsed=this.cpu.tStates-lastAudio;
+                    if(!this.turbo&&elapsed>0){this.mixer.accumulate(0,elapsed);this.mixer.generateSamples(this.audio,null,false);lastAudio=this.cpu.tStates;}
+                    continue;
+                }
+            }
+            const tapeRom = this.tapeRom;
+            if (tapeRom !== null) {
+                const pc = this.cpu.pc;
+                if (this.earLoadActive && (pc === tapeRom.resume || pc === 0x03a6 || pc === 0x03e5)) {
+                    this.earLoadResult = pc === tapeRom.resume && !this.earTransport?.stopped ? 'complete' : 'aborted';
+                    this.earLoadActive = false;
+                    this.earTransport = null;
+                }
+                if (pc === tapeRom.save || (!this.earLoadActive &&
+                    (pc === tapeRom.load || pc === tapeRom.loadWait)))
+                    this.serviceTapeTrap(tapeRom, pc);
+            }
+            // EI suppresses interrupts for one instruction; step() itself resets
+            // and re-arms eiDelay per-instruction (see core.ts), so a plain
+            // post-step check is enough here.
+            this.cpu.step();
+            // /INT is wired to A6. During each M1 refresh the low address byte
+            // carries R, so the line is low when the instruction's final refresh
+            // address (R before its increment) has bit 6 clear. The ROM loads R
+            // so this happens exactly 207T after each scanline starts, however
+            // short the (collapsed) display row is — the CPU just HALTs until
+            // then. The Z80 samples the level at the end of every instruction.
+            // (R-1 is the last refresh for every instruction except LD R,A, which
+            // software always follows with EI, whose one-instruction delay hides it.)
+            if (this.model === 'zx81') {this.lineClock.advance(this.cpu.tStates); this.nextLineT=this.lineClock.next;}
+            if (this.cpu.iff1 && !this.cpu.eiDelay && ((this.cpu.r - 1) & 0x40) === 0) {
+                if (this.model === 'zx81' && this.lineClock.pending) this.lineClock.collisions++;
+                else this.cpu.interrupt();
+            }
+            const elapsed = this.cpu.tStates - lastAudio;
+            if (!this.turbo && elapsed > 0) {
+                this.mixer.accumulate(0, elapsed);
+                this.mixer.generateSamples(this.audio, null, false);
+                lastAudio = this.cpu.tStates;
+            }
+        }
+        return true;
     }
     /** Capture the video byte selected during this M1 fetch.
      *
@@ -1046,8 +1243,21 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
      * program restores I before the frame ends, so this must happen alongside
      * CPU execution rather than in the post-frame D_FILE renderer. */
     observePseudoHiresM1() {
+        // Retire the published strip on emulated execution, not OCR/paint.
+        if (this.pseudoHiresFrameRows !== 0 &&
+            (this.pseudoHiresLastFetchT < 0 || this.cpu.tStates - this.pseudoHiresLastFetchT > PSEUDO_HIRES_TIMEOUT_T))
+            this.pseudoHiresFrameRows = 0;
+        // Complete aged text on machine execution, not paint.
+        if (this.pseudoHiresFrameRows !== 0 && this.pseudoHiresTextBuildingRows > 0 && this.pseudoHiresLastTextRowT >= 0
+            && this.cpu.tStates - this.pseudoHiresLastTextRowT > PSEUDO_HIRES_FRAME_GAP_T) {
+            this.finishPseudoHiresTextFrame();
+        }
         const pc = this.cpu.pc & 0xffff;
         const raw = this.memory.readByte(pc);
+        // H7.4: native true-M1 witness; reuse the already-read opcode byte.
+        // Do not change the CPU read result or the built-in video producer.
+        if (this.nativeM1Listener) this._nativeM1={t:this.cpu.tStates,pc,i:this.cpu.i&255,
+            cpuHalted:!!this.cpu.halted,raw,returned:null};
         const fontPage = this.cpu.i & 0xff;
         const patternBase = (fontPage & 0xfe) << 8;
         const wrxAddress = (fontPage << 8) | (this.cpu.r & 0xff);
@@ -1055,6 +1265,10 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         const isUdg128 = this.memory.isUdg128PatternAddress(patternBase);
         const isWrx = this.memory.isWrxBitmapAddress(wrxAddress);
         const isPseudoHires = this.model === 'zx81'
+            // A Z80 HALT-repeat bus fetch is not a newly executed display byte.
+            // Preserve the Chapter 20 H3/H4 genuine-M1 distinction in the
+            // original native #26 video producer, not only in H7/C21 observers.
+            && !this.cpu.halted
             && (pc & 0x8000) !== 0
             && (raw & 0x40) === 0
             && (fontPage < 0x20 || isUdg || isWrx);
@@ -1064,22 +1278,13 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         }
         const now = this.cpu.tStates;
         if (this.pseudoHiresRunLength === 0) {
-            // A fresh display stream must follow a software-generated sync pulse.
-            // Any unconsumed row means another stream began without the delimiter
-            // that real pseudo-hires routines use, so discard it.
+            // A genuine A15/M1/D6 display fetch is qualified by the bus,
+            // not by whether software issued OUT in the last 207 T-states.
+            // OUT still controls sync/row-frame publication separately.
+            // CH22: remove the native admission veto without inventing a
+            // glyph-row clock, frame origin, or extra source character.
             this.pseudoHiresRowReady = false;
-            const followsSync = this.pseudoHiresLastSyncT >= 0
-                && now - this.pseudoHiresLastSyncT <= PSEUDO_HIRES_SYNC_MAX_AGE_T;
-            // The first visible row after vertical blank can begin more than one
-            // scanline after the preceding OUT. Once a real row has established the
-            // stream, accept that frame boundary as well as an immediately preceding
-            // horizontal sync pulse.
-            const followsFrameGap = this.pseudoHiresLastCommittedRowT >= 0
-                && now - this.pseudoHiresLastCommittedRowT > PSEUDO_HIRES_FRAME_GAP_T;
-            // Explicit UDG/WRX hardware supplies its own qualified video source.
-            // ROM pseudo-hires still needs the software sync contract to distinguish
-            // it from arbitrary high-memory execution.
-            this.pseudoHiresRunValid = isUdg || isWrx || followsSync || followsFrameGap;
+            this.pseudoHiresRunValid = isPseudoHires;
             this.pseudoHiresRunIsText = fontPage === 0x1e;
             this.pseudoHiresRunCommitOnFinish = this.pseudoHiresRunIsText || isUdg || isWrx;
             this.pseudoHiresRunIsUdg = isUdg;
@@ -1123,9 +1328,13 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         const commitOnFinish = this.pseudoHiresRunCommitOnFinish;
         const mainMode = this.pseudoHiresRunIsWrx ? 'wrx' : this.pseudoHiresRunIsUdg ? 'udg' : 'software';
         const runLength = this.pseudoHiresRunLength;
+        // The original video logic sees genuine consecutive M1 video fetches,
+        // not a software rule insisting on exactly 32 characters per row.
+        // The 32-byte local buffer remains the fixed visible-pixel aperture;
+        // shorter source rows are legitimate, longer runs still need a
+        // separate physical visible-window decision (never silently crop).
         this.pseudoHiresRowReady = this.pseudoHiresRunValid
-            && (runLength === PSEUDO_HIRES_ROW_BYTES
-                || (this.pseudoHiresRunIsWrx && runLength > 0 && runLength < PSEUDO_HIRES_ROW_BYTES));
+            && runLength > 0 && runLength <= PSEUDO_HIRES_ROW_BYTES;
         this.pseudoHiresRowWidth = Math.min(runLength, PSEUDO_HIRES_ROW_BYTES);
         this.pseudoHiresRowIsText = this.pseudoHiresRunIsText;
         this.pseudoHiresRunLength = 0;
@@ -1138,8 +1347,14 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         // UDG/WRX hardware rows likewise do not use pseudo-hires' software OUT
         // delimiter. WRX1K programs use miniature rows from 1 to 31 bytes wide;
         // WRX16 and UDG normally use the full 32 bytes.
-        if (this.pseudoHiresRowReady && commitOnFinish) {
-            if (this.pseudoHiresRowIsText)
+        if (this.pseudoHiresRowReady) {
+            // A qualified M1 video source has already supplied these bytes.
+            // Retain its completed strip when the fetch sequence ends,
+            // independently of an optional software OUT. This is source
+            // buffering only: it does NOT fabricate LINE-SYNC, Q29 clocks
+            // or certify the physical TV scanline position.
+            // The previously immediate text/UDG/WRX paths remain unchanged.
+            if (commitOnFinish && this.pseudoHiresRowIsText)
                 this.commitPseudoHiresTextRow();
             else
                 this.commitPseudoHiresMainRow(mainMode);
@@ -1178,8 +1393,10 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         }
         if (this.pseudoHiresBuildingRows === PSEUDO_HIRES_MAX_ROWS)
             this.finishPseudoHiresFrame();
-        if (this.pseudoHiresBuildingRows === 0)
+        if (this.pseudoHiresBuildingRows === 0) {
             this.pseudoHiresBuildingMode = mode;
+            this.pseudoHiresMainStartT = now;
+        }
         this.pseudoHiresBuilding.set(this.pseudoHiresRow, this.pseudoHiresBuildingRows * PSEUDO_HIRES_ROW_BYTES);
         this.pseudoHiresBuildingWidths[this.pseudoHiresBuildingRows] = this.pseudoHiresRowWidth;
         this.pseudoHiresBuildingRows++;
@@ -1194,6 +1411,8 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         if (this.pseudoHiresTextBuildingRows === PSEUDO_HIRES_TEXT_MAX_ROWS) {
             this.finishPseudoHiresTextFrame();
         }
+        if (this.pseudoHiresTextBuildingRows === 0)
+            this.pseudoHiresTextStartT = now;
         this.pseudoHiresTextBuilding.set(this.pseudoHiresRow, this.pseudoHiresTextBuildingRows * PSEUDO_HIRES_ROW_BYTES);
         this.pseudoHiresTextBuildingRows++;
         this.pseudoHiresLastTextRowT = now;
@@ -1220,21 +1439,24 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
     finishPseudoHiresFrame() {
         if (this.pseudoHiresBuildingRows === 0)
             return;
-        // Manic Miner (and similar routines) performs an isolated display-shaped
-        // transfer between its real raster passes. It is valid bus traffic, but
-        // not a replacement frame. Debounce that solitary row once a multi-row
-        // raster is established so it cannot flash as bitmap noise.
-        if (this.pseudoHiresBuildingRows === 1 && this.pseudoHiresFrameRows > 1) {
-            this.pseudoHiresBuildingRows = 0;
-            this.pseudoHiresBuildingMode = null;
-            return;
-        }
         const length = this.pseudoHiresBuildingRows * PSEUDO_HIRES_ROW_BYTES;
         this.pseudoHiresFrame.fill(0);
         this.pseudoHiresFrame.set(this.pseudoHiresBuilding.subarray(0, length));
         this.pseudoHiresFrameWidths.fill(0);
         this.pseudoHiresFrameWidths.set(this.pseudoHiresBuildingWidths.subarray(0, this.pseudoHiresBuildingRows));
         this.pseudoHiresFrameRows = this.pseudoHiresBuildingRows;
+        // Publish text with the same provisional main-source interval, not
+        // whichever text buffer happens to be newest at CRT paint time.
+        // This is source provenance, not a measured physical FRAME-SYNC.
+        this.pseudoHiresPairedTextRows = 0;
+        const startT = this.pseudoHiresMainStartT;
+        const endT = this.cpu.tStates;
+        if (startT >= 0 && this.pseudoHiresPublishedTextStartT >= startT &&
+            this.pseudoHiresPublishedTextEndT <= endT &&
+            this.pseudoHiresPublishedTextEndT >= this.pseudoHiresPublishedTextStartT) {
+            this.pseudoHiresPairedTextRows = this.pseudoHiresTextFrameRows;
+            this.pseudoHiresPairedText.set(this.pseudoHiresTextFrame);
+        }
         this.pseudoHiresBuildingRows = 0;
         this.pseudoHiresBuildingMode = null;
     }
@@ -1245,6 +1467,8 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.pseudoHiresTextFrame.fill(0);
         this.pseudoHiresTextFrame.set(this.pseudoHiresTextBuilding.subarray(0, length));
         this.pseudoHiresTextFrameRows = this.pseudoHiresTextBuildingRows;
+        this.pseudoHiresPublishedTextStartT = this.pseudoHiresTextStartT;
+        this.pseudoHiresPublishedTextEndT = this.pseudoHiresLastTextRowT;
         this.pseudoHiresTextBuildingRows = 0;
     }
     pseudoHiresActive() {
@@ -1253,23 +1477,24 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         if (this.pseudoHiresLastFetchT >= 0
             && this.cpu.tStates - this.pseudoHiresLastFetchT <= PSEUDO_HIRES_TIMEOUT_T)
             return true;
-        this.pseudoHiresFrameRows = 0;
         return false;
     }
     renderPseudoHires() {
         if (!this.pseudoHiresActive())
             return false;
-        if (this.pseudoHiresTextBuildingRows > 0 && this.pseudoHiresLastTextRowT >= 0
-            && this.cpu.tStates - this.pseudoHiresLastTextRowT > PSEUDO_HIRES_FRAME_GAP_T) {
-            this.finishPseudoHiresTextFrame();
-        }
         this.frame32.fill(WHITE);
-        const textRows = Math.min(this.pseudoHiresTextFrameRows, constants_ts_1.ZX8X_ACTIVE_HEIGHT - this.pseudoHiresFrameRows);
+        const textRows = Math.min(this.pseudoHiresPairedTextRows, Math.max(0, constants_ts_1.ZX8X_SCREEN_HEIGHT - this.pseudoHiresFrameRows));
         const totalRows = this.pseudoHiresFrameRows + textRows;
         const top = constants_ts_1.ZX8X_BORDER_TOP + ((constants_ts_1.ZX8X_ACTIVE_HEIGHT - totalRows) >> 1);
+        // One provisional horizontal origin for the published main/text pair.
+        // Width changes do not independently translate consecutive source rows.
+        // Physical beam placement remains unknown.
+        let passWidth = textRows > 0 ? PSEUDO_HIRES_ROW_BYTES : 0;
+        for (let y = 0; y < this.pseudoHiresFrameRows; y++)
+            passWidth = Math.max(passWidth, this.pseudoHiresFrameWidths[y] || PSEUDO_HIRES_ROW_BYTES);
+        const left = constants_ts_1.ZX8X_BORDER_LEFT + ((constants_ts_1.ZX8X_ACTIVE_WIDTH - passWidth * 8) >> 1);
         for (let y = 0; y < this.pseudoHiresFrameRows; y++) {
             const width = this.pseudoHiresFrameWidths[y] || PSEUDO_HIRES_ROW_BYTES;
-            const left = constants_ts_1.ZX8X_BORDER_LEFT + ((constants_ts_1.ZX8X_ACTIVE_WIDTH - width * 8) >> 1);
             const dest = (top + y) * constants_ts_1.ZX8X_SCREEN_WIDTH + left;
             const source = y * PSEUDO_HIRES_ROW_BYTES;
             for (let col = 0; col < width; col++) {
@@ -1281,10 +1506,10 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
             }
         }
         for (let y = 0; y < textRows; y++) {
-            const dest = (top + this.pseudoHiresFrameRows + y) * constants_ts_1.ZX8X_SCREEN_WIDTH + constants_ts_1.ZX8X_BORDER_LEFT;
+            const dest = (top + this.pseudoHiresFrameRows + y) * constants_ts_1.ZX8X_SCREEN_WIDTH + left;
             const source = y * PSEUDO_HIRES_ROW_BYTES;
             for (let col = 0; col < PSEUDO_HIRES_ROW_BYTES; col++) {
-                const bits = this.pseudoHiresTextFrame[source + col];
+                const bits = this.pseudoHiresPairedText[source + col];
                 const px = dest + col * 8;
                 for (let bit = 0; bit < 8; bit++) {
                     this.frame32[px + bit] = bits & (0x80 >> bit) ? BLACK : WHITE;
@@ -1301,6 +1526,7 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.pseudoHiresFrameWidths.fill(0);
         this.pseudoHiresTextBuilding.fill(0);
         this.pseudoHiresTextFrame.fill(0);
+        this.pseudoHiresPairedText.fill(0);
         this.pseudoHiresRunLength = 0;
         this.pseudoHiresRunValid = false;
         this.pseudoHiresRunIsText = false;
@@ -1316,6 +1542,11 @@ class Zx8xMachine extends base_machine_ts_1.BaseMachine {
         this.pseudoHiresFrameRows = 0;
         this.pseudoHiresTextBuildingRows = 0;
         this.pseudoHiresTextFrameRows = 0;
+        this.pseudoHiresMainStartT = -1;
+        this.pseudoHiresTextStartT = -1;
+        this.pseudoHiresPublishedTextStartT = -1;
+        this.pseudoHiresPublishedTextEndT = -1;
+        this.pseudoHiresPairedTextRows = 0;
         this.pseudoHiresLastSyncT = -1;
         this.pseudoHiresLastCommittedRowT = -1;
         this.pseudoHiresLastTextRowT = -1;
@@ -1648,24 +1879,32 @@ class Z80 {
     // Memory access — overridden by io-ports.ts hooks before execution.
     read8(_addr) { return 0xFF; }
     write8(_addr, _val) { }
+    memoryCycleRead(addr) {
+        if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
+        return this.read8(addr);
+    }
+    memoryCycleWrite(addr,value) {
+        if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
+        return this.write8(addr,value);
+    }
     read16(addr) {
-        const lo = this.read8(addr);
+        const lo = this.memoryCycleRead(addr);
         this.tStates += 3; // 3T between consecutive memory reads
-        return lo | (this.read8(addr + 1) << 8);
+        return lo | (this.memoryCycleRead(addr + 1) << 8);
     }
     write16(addr, val) {
-        this.write8(addr, val & 0xFF);
+        this.memoryCycleWrite(addr, val & 0xFF);
         this.tStates += 3; // 3T between consecutive memory writes
-        this.write8(addr + 1, (val >> 8) & 0xFF);
+        this.memoryCycleWrite(addr + 1, (val >> 8) & 0xFF);
     }
     push16(val) {
         // Real Z80 writes high byte first to (--SP), then low byte to (--SP).
         // This order matters for contention timing when SP is in contended memory.
         this.sp = (this.sp - 1) & 0xFFFF;
-        this.write8(this.sp, (val >> 8) & 0xFF);
+        this.memoryCycleWrite(this.sp, (val >> 8) & 0xFF);
         this.tStates += 3;
         this.sp = (this.sp - 1) & 0xFFFF;
-        this.write8(this.sp, val & 0xFF);
+        this.memoryCycleWrite(this.sp, val & 0xFF);
     }
     pop16() {
         const val = this.read16(this.sp);
@@ -1694,6 +1933,7 @@ class Z80 {
             this._pendingVector = 0xFF;
             return 0;
         }
+        const irqStart=this.tStates;
         this.halted = false;
         this.iff1 = false;
         this.iff2 = false;
@@ -1714,6 +1954,7 @@ class Z80 {
         // The acknowledge is an M1 cycle (M1 + IORQ), so board WAIT logic keyed
         // on /M1 (e.g. MSX's +1T) stretches it just like an opcode fetch.
         const w = this.m1WaitStates;
+        if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+3);
         switch (this.im) {
             case 0:
                 // IM 0: RST 38h on Spectrum. 13T: ack(7T), push@T+7/T+10
@@ -1721,14 +1962,14 @@ class Z80 {
                 this.push16(this.pc);
                 this.memptr = this.pc = 0x0038;
                 this.tStates += 3;
-                return 13 + w;
+                return this.tStates-irqStart;
             case 1:
                 // IM 1: RST 38h. 13T: ack(7T), push@T+7/T+10
                 this.tStates += 7 + w;
                 this.push16(this.pc);
                 this.memptr = this.pc = 0x0038;
                 this.tStates += 3;
-                return 13 + w;
+                return this.tStates-irqStart;
             case 2: {
                 // IM 2: vectored interrupt. 19T: ack(7T), push@T+7/T+10, read@T+13/T+16
                 // Real Z80 pushes PC first, then reads the vector table.
@@ -1741,14 +1982,14 @@ class Z80 {
                 this.tStates += 3;
                 this.memptr = this.pc = this.read16(vectorAddr);
                 this.tStates += 3;
-                return 19 + w;
+                return this.tStates-irqStart;
             }
             default:
                 this.tStates += 7 + w;
                 this.push16(this.pc);
                 this.memptr = this.pc = 0x0038;
                 this.tStates += 3;
-                return 13 + w;
+                return this.tStates-irqStart;
         }
     }
     /** Non-maskable interrupt: pushes PC, jumps to 0x0066.
@@ -1774,10 +2015,26 @@ class Z80 {
         // whatever ran before the NMI.
         this._prevQ = this._qReg;
         this._qReg = 0;
-        this.tStates += 5 + this.m1WaitStates; // NMI acknowledge: 5T (an M1 cycle) + board M1 waits
-        this.push16(this.pc); // push PC: 2×3T (inside push16's write16)
-        this.memptr = this.pc = 0x0066;
-        this.tStates += 3; // total = 5 + 3 + 3 = 11T
+        if (this.nmiWaitSample) {
+            // Z80 reference samples WAIT at +1 in NMI acknowledge, then
+            // at +1 in each subsequent 3T stack write. Extend only those cycles.
+            this.tStates += this.nmiWaitSample(this.tStates+1);
+            this.tStates += 5 + this.m1WaitStates;
+            this.tStates += this.nmiWaitSample(this.tStates+1);
+            this.sp=(this.sp-1)&0xffff;
+            this.write8(this.sp,(this.pc>>8)&255);
+            this.tStates+=3;
+            this.tStates += this.nmiWaitSample(this.tStates+1);
+            this.sp=(this.sp-1)&0xffff;
+            this.write8(this.sp,this.pc&255);
+            this.memptr=this.pc=0x0066;
+            this.tStates+=3;
+        } else {
+            this.tStates += 5 + this.m1WaitStates;
+            this.push16(this.pc);
+            this.memptr=this.pc=0x0066;
+            this.tStates+=3;
+        }
     }
     /** Fire an IM 2 interrupt with a specific vector byte (for peripheral devices like Z80 PIO).
      *  The full data-bus byte forms the table index — the Z80 does not force bit 0
@@ -1795,7 +2052,7 @@ class Z80 {
             case 3: return this.e;
             case 4: return this.h;
             case 5: return this.l;
-            case 6: return this.read8(this.hl);
+            case 6: return this.memoryCycleRead(this.hl);
             case 7: return this.a;
         }
         return 0;
@@ -1822,7 +2079,7 @@ class Z80 {
                 this.l = val;
                 break;
             case 6:
-                this.write8(this.hl, val);
+                this.memoryCycleWrite(this.hl, val);
                 break;
             case 7:
                 this.a = val;
@@ -1911,6 +2168,7 @@ class Z80 {
             // the CPU on MREQ cycles, and refresh (with IR on the bus) is not one.
             // azesmbog's ULA128 test runs with I=0xFE and contended bank 7 paged
             // at 0xC000 — probing IR here breaks its hardware-calibrated timing.
+            if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
             this.read8(this.pc);
             this.tStates += 3 + this.m1WaitStates; // M1 fetch cycle
             this.tStates += 1; // M1 refresh cycle
@@ -1920,6 +2178,7 @@ class Z80 {
         this._prevQ = this._qReg;
         this._qReg = 0;
         // Inlined fetch8 (M1 opcode read, +3T)
+        if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
         const opcode = this.read8(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3 + this.m1WaitStates;
@@ -2278,7 +2537,7 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                             this.tStates += 1; // internal cycle at IR
                             this.b = (this.b - 1) & 0xFF;
                             const offsetAddr2 = this.pc;
-                            const offset = this.read8(this.pc);
+                            const offset = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             if (this.b !== 0) {
@@ -2291,7 +2550,7 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         case 3: {
                             // JR: 12T. Auto: 4T M1
                             const offsetAddr3 = this.pc;
-                            const offset = this.read8(this.pc);
+                            const offset = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             (0, contention_ts_1.contendN)(this, offsetAddr3, 5);
@@ -2302,7 +2561,7 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         default: {
                             // JR cc: 12T/7T. Auto: 4T M1
                             const offsetAddrCC = this.pc;
-                            const offset = this.read8(this.pc);
+                            const offset = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             if (this.checkCondition(y - 4)) {
@@ -2318,10 +2577,10 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                     if (q === 0) {
                         // LD rr,nn: 10T. Auto: 4T M1 + 6T fetch16 = 10T
                         // Inlined fetch16 (two +3T reads)
-                        const __lo = this.read8(this.pc);
+                        const __lo = this.memoryCycleRead(this.pc);
                         this.pc = (this.pc + 1) & 0xFFFF;
                         this.tStates += 3;
-                        const __hi = this.read8(this.pc);
+                        const __hi = this.memoryCycleRead(this.pc);
                         this.pc = (this.pc + 1) & 0xFFFF;
                         this.tStates += 3;
                         this.setReg16(p, (__hi << 8) | __lo);
@@ -2337,21 +2596,21 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         // Write instructions — M1 auto-counted (4T), contention at correct sub-cycle
                         switch (p) {
                             case 0:
-                                this.write8(this.bc, this.a);
+                                this.memoryCycleWrite(this.bc, this.a);
                                 this.memptr = ((this.bc + 1) & 0xFF) | (this.a << 8);
                                 this.tStates += 3;
                                 break; // LD (BC),A: 7T, write@T+4
                             case 1:
-                                this.write8(this.de, this.a);
+                                this.memoryCycleWrite(this.de, this.a);
                                 this.memptr = ((this.de + 1) & 0xFF) | (this.a << 8);
                                 this.tStates += 3;
                                 break; // LD (DE),A: 7T, write@T+4
                             case 2: {
                                 // LD (nn),HL: 16T, writes@T+10,T+13. Inlined fetch16.
-                                const lo = this.read8(this.pc);
+                                const lo = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
-                                const hi = this.read8(this.pc);
+                                const hi = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 const addr = (hi << 8) | lo;
@@ -2362,14 +2621,14 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                             }
                             case 3: {
                                 // LD (nn),A: 13T, write@T+10. Inlined fetch16.
-                                const lo = this.read8(this.pc);
+                                const lo = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
-                                const hi = this.read8(this.pc);
+                                const hi = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 const addr = (hi << 8) | lo;
-                                this.write8(addr, this.a);
+                                this.memoryCycleWrite(addr, this.a);
                                 this.memptr = ((addr + 1) & 0xFF) | (this.a << 8);
                                 this.tStates += 3;
                                 break;
@@ -2380,21 +2639,21 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         // Read instructions — M1 auto-counted (4T), contention at correct sub-cycle
                         switch (p) {
                             case 0:
-                                this.a = this.read8(this.bc);
+                                this.a = this.memoryCycleRead(this.bc);
                                 this.memptr = (this.bc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 break; // LD A,(BC): 7T, read@T+4
                             case 1:
-                                this.a = this.read8(this.de);
+                                this.a = this.memoryCycleRead(this.de);
                                 this.memptr = (this.de + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 break; // LD A,(DE): 7T, read@T+4
                             case 2: {
                                 // LD HL,(nn): 16T, reads@T+10,T+13. Inlined fetch16.
-                                const lo = this.read8(this.pc);
+                                const lo = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
-                                const hi = this.read8(this.pc);
+                                const hi = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 const addr = (hi << 8) | lo;
@@ -2405,14 +2664,14 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                             }
                             case 3: {
                                 // LD A,(nn): 13T, read@T+10. Inlined fetch16.
-                                const lo = this.read8(this.pc);
+                                const lo = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
-                                const hi = this.read8(this.pc);
+                                const hi = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 const addr = (hi << 8) | lo;
-                                this.a = this.read8(addr);
+                                this.a = this.memoryCycleRead(addr);
                                 this.memptr = (addr + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 break;
@@ -2433,11 +2692,11 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                 case 4: {
                     if (y === 6) {
                         // INC (HL): 11T, read@T+4, write@T+8. Auto: 4T M1
-                        const val = this.read8(this.hl);
+                        const val = this.memoryCycleRead(this.hl);
                         this.tStates += 3;
                         this.contend(this.hl);
                         this.tStates += 1;
-                        this.write8(this.hl, this.inc8(val));
+                        this.memoryCycleWrite(this.hl, this.inc8(val));
                         this.tStates += 3;
                     }
                     else {
@@ -2449,11 +2708,11 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                 case 5: {
                     if (y === 6) {
                         // DEC (HL): 11T, read@T+4, write@T+8. Auto: 4T M1
-                        const val = this.read8(this.hl);
+                        const val = this.memoryCycleRead(this.hl);
                         this.tStates += 3;
                         this.contend(this.hl);
                         this.tStates += 1;
-                        this.write8(this.hl, this.dec8(val));
+                        this.memoryCycleWrite(this.hl, this.dec8(val));
                         this.tStates += 3;
                     }
                     else {
@@ -2465,15 +2724,15 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                 case 6:
                     if (y === 6) {
                         // LD (HL),n: 10T, write@T+7. Auto: 4T M1 + 3T operand = 7T
-                        const n = this.read8(this.pc);
+                        const n = this.memoryCycleRead(this.pc);
                         this.pc = (this.pc + 1) & 0xFFFF;
                         this.tStates += 3;
-                        this.write8(this.hl, n);
+                        this.memoryCycleWrite(this.hl, n);
                         this.tStates += 3;
                     }
                     else {
                         // LD r,n: 7T. Auto: 4T M1 + 3T operand = 7T
-                        const n = this.read8(this.pc);
+                        const n = this.memoryCycleRead(this.pc);
                         this.pc = (this.pc + 1) & 0xFFFF;
                         this.tStates += 3;
                         this.setReg8(y, n);
@@ -2576,12 +2835,12 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
             else if (y === 6) {
                 // LD (HL),r: 7T, write@T+4. Auto: 4T M1
                 const val = this.getReg8(z);
-                this.write8(this.hl, val);
+                this.memoryCycleWrite(this.hl, val);
                 this.tStates += 3;
             }
             else if (z === 6) {
                 // LD r,(HL): 7T, read@T+4. Auto: 4T M1
-                this.setReg8(y, this.read8(this.hl));
+                this.setReg8(y, this.memoryCycleRead(this.hl));
                 this.tStates += 3;
             }
             else {
@@ -2592,7 +2851,7 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
         case 2:
             if (z === 6) {
                 // ALU A,(HL): 7T, read@T+4. Auto: 4T M1
-                this.aluOp(y, this.read8(this.hl));
+                this.aluOp(y, this.memoryCycleRead(this.hl));
                 this.tStates += 3;
             }
             else {
@@ -2661,10 +2920,10 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                     break;
                 case 2: {
                     // JP cc,nn: 10T. Auto: 4T M1 + 6T fetch16 = 10T. Inlined fetch16.
-                    const lo = this.read8(this.pc);
+                    const lo = this.memoryCycleRead(this.pc);
                     this.pc = (this.pc + 1) & 0xFFFF;
                     this.tStates += 3;
-                    const hi = this.read8(this.pc);
+                    const hi = this.memoryCycleRead(this.pc);
                     this.pc = (this.pc + 1) & 0xFFFF;
                     this.tStates += 3;
                     const addr = (hi << 8) | lo;
@@ -2678,10 +2937,10 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                     switch (y) {
                         case 0: {
                             // JP nn: 10T. Auto: 4T M1 + 6T fetch16 = 10T. Inlined fetch16.
-                            const lo = this.read8(this.pc);
+                            const lo = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
-                            const hi = this.read8(this.pc);
+                            const hi = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             this.memptr = this.pc = (hi << 8) | lo;
@@ -2692,11 +2951,12 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                             break;
                         case 2: {
                             // OUT (n),A: 11T. Auto: 4T M1 + 3T operand = 7T
-                            const n = this.read8(this.pc);
+                            const n = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             const port = (this.a << 8) | n;
                             this.portOut(port, this.a);
+                            if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                             this.memptr = ((port + 1) & 0xFF) | (this.a << 8); // OUT (port),A: MEMPTR_low = (port+1) & 0xFF, MEMPTR_hi = A
                             this.tStates += 4;
                             break;
@@ -2711,10 +2971,11 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                             // falls inside the IORQ window. The remaining 1T closes
                             // the instruction. Total still 11T.
                             const aBeforeOp = this.a;
-                            const portLow = this.read8(this.pc);
+                            const portLow = this.memoryCycleRead(this.pc);
                             this.pc = (this.pc + 1) & 0xFFFF;
                             this.tStates += 3;
                             const port = (this.a << 8) | portLow;
+                            if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                             this.tStates += 3;
                             this.a = this.portIn(port);
                             this.memptr = ((aBeforeOp << 8) + portLow + 1) & 0xFFFF; // IN A,(port): MEMPTR = (A_before << 8) + port_low + 1
@@ -2723,16 +2984,16 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         }
                         case 4: {
                             // EX (SP),HL: 19T, reads@T+4/T+7, writes@T+11/T+14. Auto: 4T M1
-                            const lo = this.read8(this.sp);
+                            const lo = this.memoryCycleRead(this.sp);
                             this.tStates += 3;
                             const sp1 = (this.sp + 1) & 0xFFFF;
-                            const hi = this.read8(sp1);
+                            const hi = this.memoryCycleRead(sp1);
                             this.tStates += 3;
                             this.contend(sp1);
                             this.tStates += 1; // internal at SP+1
-                            this.write8(sp1, this.h); // write high first (real Z80 order)
+                            this.memoryCycleWrite(sp1, this.h); // write high first (real Z80 order)
                             this.tStates += 3;
-                            this.write8(this.sp, this.l);
+                            this.memoryCycleWrite(this.sp, this.l);
                             this.tStates += 3;
                             this.contend(this.sp);
                             this.tStates += 1; // internal at SP
@@ -2768,10 +3029,10 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                     break;
                 case 4: {
                     // CALL cc,nn: 17T/10T. Auto: 4T M1 + 6T fetch16 = 10T. Inlined fetch16.
-                    const lo = this.read8(this.pc);
+                    const lo = this.memoryCycleRead(this.pc);
                     this.pc = (this.pc + 1) & 0xFFFF;
                     this.tStates += 3;
-                    const hi = this.read8(this.pc);
+                    const hi = this.memoryCycleRead(this.pc);
                     this.pc = (this.pc + 1) & 0xFFFF;
                     this.tStates += 3;
                     const addr = (hi << 8) | lo;
@@ -2798,10 +3059,10 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                         switch (p) {
                             case 0: {
                                 // CALL nn: 17T, writes@T+11,T+14. Auto: 4T M1 + 6T fetch16 = 10T. Inlined fetch16.
-                                const lo = this.read8(this.pc);
+                                const lo = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
-                                const hi = this.read8(this.pc);
+                                const hi = this.memoryCycleRead(this.pc);
                                 this.pc = (this.pc + 1) & 0xFFFF;
                                 this.tStates += 3;
                                 const addr = (hi << 8) | lo;
@@ -2826,7 +3087,7 @@ core_ts_1.Z80.prototype.executeMain = function (opcode) {
                     break;
                 case 6: {
                     // ALU A,n: 7T. Auto: 4T M1 + 3T operand = 7T
-                    const val = this.read8(this.pc);
+                    const val = this.memoryCycleRead(this.pc);
                     this.pc = (this.pc + 1) & 0xFFFF;
                     this.tStates += 3;
                     this.aluOp(y, val);
@@ -2885,6 +3146,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const core_ts_1 = require("./core.ts");
 core_ts_1.Z80.prototype.executeCB = function () {
     // Inlined fetch8 (CB M1 read, +3T)
+    if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
     const op = this.read8(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3 + this.m1WaitStates;
@@ -2897,7 +3159,7 @@ core_ts_1.Z80.prototype.executeCB = function () {
     let val;
     if (isMem) {
         // CB (HL): read@T+8. Auto: 4T(main M1) + 4T(CB M1) = 8T
-        val = this.read8(this.hl);
+        val = this.memoryCycleRead(this.hl);
     }
     else {
         val = this.getReg8(z);
@@ -2935,7 +3197,7 @@ core_ts_1.Z80.prototype.executeCB = function () {
                 this.tStates += 3;
                 this.contend(this.hl);
                 this.tStates += 1;
-                this.write8(this.hl, val);
+                this.memoryCycleWrite(this.hl, val);
                 this.tStates += 3;
             }
             else {
@@ -2971,7 +3233,7 @@ core_ts_1.Z80.prototype.executeCB = function () {
                 this.tStates += 3;
                 this.contend(this.hl);
                 this.tStates += 1;
-                this.write8(this.hl, val);
+                this.memoryCycleWrite(this.hl, val);
                 this.tStates += 3;
             }
             else {
@@ -2986,7 +3248,7 @@ core_ts_1.Z80.prototype.executeCB = function () {
                 this.tStates += 3;
                 this.contend(this.hl);
                 this.tStates += 1;
-                this.write8(this.hl, val);
+                this.memoryCycleWrite(this.hl, val);
                 this.tStates += 3;
             }
             else {
@@ -3006,6 +3268,7 @@ const tables_ts_1 = require("./tables.ts");
 const contention_ts_1 = require("./contention.ts");
 core_ts_1.Z80.prototype.executeED = function () {
     // Inlined fetch8 (ED M1 read, +3T)
+    if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
     const op = this.read8(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3 + this.m1WaitStates;
@@ -3022,6 +3285,7 @@ core_ts_1.Z80.prototype.executeED = function () {
                 // IN r,(C): 12T. Auto: 8T. The IORQ cycle spans T+8..T+11; tick 3T
                 // before portIn so the sample lands late in the cycle, matching the
                 // IN A,(n) convention that tape edge loaders rely on.
+                if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                 this.tStates += 3;
                 const val = this.portIn(this.bc);
                 this.memptr = (this.bc + 1) & 0xFFFF; // IN r,(C): MEMPTR = BC + 1
@@ -3036,6 +3300,7 @@ core_ts_1.Z80.prototype.executeED = function () {
             case 1:
                 // OUT (C),r: 12T. Auto: 8T
                 this.portOut(this.bc, y === 6 ? 0 : this.getReg8(y));
+                if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                 this.memptr = (this.bc + 1) & 0xFFFF; // OUT (C),r: MEMPTR = BC + 1
                 this.tStates += 4;
                 break;
@@ -3053,10 +3318,10 @@ core_ts_1.Z80.prototype.executeED = function () {
             case 3: {
                 // ED LD (nn),rr / LD rr,(nn): 20T. Auto: 8T + 6T fetch16 = 14T
                 // Inlined fetch16 (two +3T reads)
-                const addrLo = this.read8(this.pc);
+                const addrLo = this.memoryCycleRead(this.pc);
                 this.pc = (this.pc + 1) & 0xFFFF;
                 this.tStates += 3;
-                const addrHi = this.read8(this.pc);
+                const addrHi = this.memoryCycleRead(this.pc);
                 this.pc = (this.pc + 1) & 0xFFFF;
                 this.tStates += 3;
                 const addr = (addrHi << 8) | addrLo;
@@ -3140,7 +3405,7 @@ core_ts_1.Z80.prototype.executeED = function () {
                         break;
                     case 4: {
                         // RRD: 18T, read@T+8, write@T+15. Auto: 8T
-                        const hlVal = this.read8(this.hl);
+                        const hlVal = this.memoryCycleRead(this.hl);
                         this.tStates += 3; // read cycle
                         (0, contention_ts_1.contendN)(this, this.hl, 4);
                         const newHL = ((this.a & 0x0F) << 4) | (hlVal >> 4);
@@ -3148,13 +3413,13 @@ core_ts_1.Z80.prototype.executeED = function () {
                         this.f = (this.f & 0x01) | tables_ts_1.SZP[this.a];
                         this._qReg = this.f;
                         this.memptr = (this.hl + 1) & 0xFFFF; // RRD: MEMPTR = HL + 1
-                        this.write8(this.hl, newHL);
+                        this.memoryCycleWrite(this.hl, newHL);
                         this.tStates += 3;
                         break;
                     }
                     case 5: {
                         // RLD: 18T, read@T+8, write@T+15. Auto: 8T
-                        const hlVal = this.read8(this.hl);
+                        const hlVal = this.memoryCycleRead(this.hl);
                         this.tStates += 3; // read cycle
                         (0, contention_ts_1.contendN)(this, this.hl, 4);
                         const newHL = ((hlVal << 4) | (this.a & 0x0F)) & 0xFF;
@@ -3162,7 +3427,7 @@ core_ts_1.Z80.prototype.executeED = function () {
                         this.f = (this.f & 0x01) | tables_ts_1.SZP[this.a];
                         this._qReg = this.f;
                         this.memptr = (this.hl + 1) & 0xFFFF; // RLD: MEMPTR = HL + 1
-                        this.write8(this.hl, newHL);
+                        this.memoryCycleWrite(this.hl, newHL);
                         this.tStates += 3;
                         break;
                     }
@@ -3177,9 +3442,9 @@ core_ts_1.Z80.prototype.executeED = function () {
         switch (z) {
             case 0: {
                 // LDI/LDD/LDIR/LDDR: read@T+8, write@T+11. Auto: 8T
-                const val = this.read8(this.hl);
+                const val = this.memoryCycleRead(this.hl);
                 this.tStates += 3; // read cycle
-                this.write8(this.de, val);
+                this.memoryCycleWrite(this.de, val);
                 this.tStates += 3; // write cycle
                 // 2 internal processing cycles at DE (before inc/dec)
                 (0, contention_ts_1.contendN)(this, this.de, 2);
@@ -3213,7 +3478,7 @@ core_ts_1.Z80.prototype.executeED = function () {
             case 1: {
                 // CPI/CPD/CPIR/CPDR: read@T+8. Auto: 8T
                 const addr = this.hl;
-                const val = this.read8(addr);
+                const val = this.memoryCycleRead(addr);
                 this.tStates += 3; // read cycle
                 // 5 internal processing cycles at HL (before inc/dec)
                 (0, contention_ts_1.contendN)(this, addr, 5);
@@ -3257,10 +3522,11 @@ core_ts_1.Z80.prototype.executeED = function () {
                 const addr = this.hl;
                 // IORQ cycle T+9..T+12: tick 3T before portIn so the sample lands
                 // late in the cycle (IN A,(n) convention).
+                if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                 this.tStates += 3;
                 const val = this.portIn(this.bc);
                 this.tStates += 1;
-                this.write8(addr, val);
+                this.memoryCycleWrite(addr, val);
                 this.tStates += 3; // write completion (T+13..15) — must precede the 5 internal cycles
                 this.b = (this.b - 1) & 0xFF;
                 // INI/IND: MEMPTR = BC_before_decrementing_B ± 1
@@ -3345,7 +3611,7 @@ core_ts_1.Z80.prototype.executeED = function () {
                 // OUTI/OUTD/OTIR/OTDR: read@T+9, I/O@T+12. Auto: 8T
                 this.contend(this.ir);
                 this.tStates += 1; // internal at IR
-                const val = this.read8(this.hl);
+                const val = this.memoryCycleRead(this.hl);
                 this.tStates += 3; // read cycle
                 // Modify HL first (C code uses HL++ or HL-- in the READ itself)
                 if (y === 4 || y === 6) {
@@ -3356,6 +3622,7 @@ core_ts_1.Z80.prototype.executeED = function () {
                 }
                 this.b = (this.b - 1) & 0xFF;
                 this.portOut(this.bc, val);
+                if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+2);
                 this.tStates += 4; // I/O cycle
                 // OUTI/OUTD: MEMPTR = BC_after_decrementing_B ± 1
                 if (y === 4 || y === 6) {
@@ -3464,6 +3731,7 @@ const signed_ts_1 = require("@/utils/signed.ts");
 core_ts_1.Z80.prototype._resolveDdFdChain = function (useIY) {
     for (;;) {
         // Inlined fetch8 (+3T M1 read)
+        if(this.nmiWaitSample) this.tStates += this.nmiWaitSample(this.tStates+1);
         const op = this.read8(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3 + this.m1WaitStates;
@@ -3514,7 +3782,7 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
     const y = (op >> 3) & 7;
     const z = op & 7;
     if (x === 1 && (y === 6 || z === 6) && !(y === 6 && z === 6)) {
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF; // d-byte address (5 internal cycles contend here)
@@ -3526,19 +3794,19 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
             // LD (IX+d),r: 19T. d(3) + 5 internal @ d-byte + write(3). write@T+16.
             const val = this.getReg8(z);
             (0, contention_ts_1.contendN)(this, dAddr, 5);
-            this.write8(addr, val);
+            this.memoryCycleWrite(addr, val);
             this.tStates += 3;
         }
         else {
             // LD r,(IX+d): 19T, read@T+16. d(3) + 5 internal @ d-byte + read(3).
             (0, contention_ts_1.contendN)(this, dAddr, 5);
-            this.setReg8(y, this.read8(addr));
+            this.setReg8(y, this.memoryCycleRead(addr));
             this.tStates += 3;
         }
     }
     else if (x === 2 && z === 6) {
         // ALU A,(IX+d): 19T, read@T+16. d(3) + 5 internal @ d-byte + read(3).
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF;
@@ -3547,13 +3815,13 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, dAddr, 5);
-        this.aluOp(y, this.read8(addr));
+        this.aluOp(y, this.memoryCycleRead(addr));
         this.tStates += 3;
     }
     else if (x === 0 && z === 6 && y !== 6) {
         if (op === 0x26 || op === 0x2E) {
             // Undocumented: LD IXH/IXL, nn: 11T. Auto: 8T + 3T(n) = 11T
-            const n = this.read8(this.pc);
+            const n = this.memoryCycleRead(this.pc);
             this.pc = (this.pc + 1) & 0xFFFF;
             this.tStates += 3;
             if (op === 0x26) {
@@ -3574,7 +3842,7 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
     }
     else if (x === 0 && (z === 4 || z === 5) && y === 6) {
         // INC/DEC (IX+d): 23T. d(3) + 5 internal @ d-byte + read(3) + 1 internal @ addr + write(3).
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF;
@@ -3583,19 +3851,19 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, dAddr, 5);
-        const val = this.read8(addr);
+        const val = this.memoryCycleRead(addr);
         this.tStates += 3;
         this.contend(addr);
         this.tStates += 1;
-        this.write8(addr, z === 4 ? this.inc8(val) : this.dec8(val));
+        this.memoryCycleWrite(addr, z === 4 ? this.inc8(val) : this.dec8(val));
         this.tStates += 3;
     }
     else if (op === 0x36) {
         // LD (IX+d),n: 19T. d(3) + n(3) + 2 internal @ n-byte + write(3). write@T+16.
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
-        const n = this.read8(this.pc);
+        const n = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const addr = (this.ix + (0, signed_ts_1.signed8)(d)) & 0xFFFF;
@@ -3603,7 +3871,7 @@ core_ts_1.Z80.prototype._executeDDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, (this.pc - 1) & 0xFFFF, 2); // 2 internal cycles @ n-byte address
-        this.write8(addr, n);
+        this.memoryCycleWrite(addr, n);
         this.tStates += 3;
     }
     else if ((0, tables_ts_1.ddfdUsesHL)(op)) {
@@ -3631,7 +3899,7 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
     const y = (op >> 3) & 7;
     const z = op & 7;
     if (x === 1 && (y === 6 || z === 6) && !(y === 6 && z === 6)) {
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF; // d-byte address (5 internal cycles contend here)
@@ -3643,19 +3911,19 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
             // LD (IY+d),r: 19T. d(3) + 5 internal @ d-byte + write(3). write@T+16.
             const val = this.getReg8(z);
             (0, contention_ts_1.contendN)(this, dAddr, 5);
-            this.write8(addr, val);
+            this.memoryCycleWrite(addr, val);
             this.tStates += 3;
         }
         else {
             // LD r,(IY+d): 19T, read@T+16. d(3) + 5 internal @ d-byte + read(3).
             (0, contention_ts_1.contendN)(this, dAddr, 5);
-            this.setReg8(y, this.read8(addr));
+            this.setReg8(y, this.memoryCycleRead(addr));
             this.tStates += 3;
         }
     }
     else if (x === 2 && z === 6) {
         // ALU A,(IY+d): 19T, read@T+16. d(3) + 5 internal @ d-byte + read(3).
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF;
@@ -3664,13 +3932,13 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, dAddr, 5);
-        this.aluOp(y, this.read8(addr));
+        this.aluOp(y, this.memoryCycleRead(addr));
         this.tStates += 3;
     }
     else if (x === 0 && z === 6 && y !== 6) {
         if (op === 0x26 || op === 0x2E) {
             // Undocumented: LD IYH/IYL, nn: 11T. Auto: 8T + 3T(n) = 11T
-            const n = this.read8(this.pc);
+            const n = this.memoryCycleRead(this.pc);
             this.pc = (this.pc + 1) & 0xFFFF;
             this.tStates += 3;
             if (op === 0x26) {
@@ -3691,7 +3959,7 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
     }
     else if (x === 0 && (z === 4 || z === 5) && y === 6) {
         // INC/DEC (IY+d): 23T. d(3) + 5 internal @ d-byte + read(3) + 1 internal @ addr + write(3).
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const dAddr = (this.pc - 1) & 0xFFFF;
@@ -3700,19 +3968,19 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, dAddr, 5);
-        const val = this.read8(addr);
+        const val = this.memoryCycleRead(addr);
         this.tStates += 3;
         this.contend(addr);
         this.tStates += 1;
-        this.write8(addr, z === 4 ? this.inc8(val) : this.dec8(val));
+        this.memoryCycleWrite(addr, z === 4 ? this.inc8(val) : this.dec8(val));
         this.tStates += 3;
     }
     else if (op === 0x36) {
         // LD (IY+d),n: 19T. d(3) + n(3) + 2 internal @ n-byte + write(3). write@T+16.
-        const d = this.read8(this.pc);
+        const d = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
-        const n = this.read8(this.pc);
+        const n = this.memoryCycleRead(this.pc);
         this.pc = (this.pc + 1) & 0xFFFF;
         this.tStates += 3;
         const addr = (this.iy + (0, signed_ts_1.signed8)(d)) & 0xFFFF;
@@ -3720,7 +3988,7 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
         this.h = savedH;
         this.l = savedL;
         (0, contention_ts_1.contendN)(this, (this.pc - 1) & 0xFFFF, 2); // 2 internal cycles @ n-byte address
-        this.write8(addr, n);
+        this.memoryCycleWrite(addr, n);
         this.tStates += 3;
     }
     else if ((0, tables_ts_1.ddfdUsesHL)(op)) {
@@ -3740,21 +4008,21 @@ core_ts_1.Z80.prototype._executeFDBody = function (op) {
     }
 };
 core_ts_1.Z80.prototype.executeDDCB = function () {
-    const d = this.read8(this.pc);
+    const d = this.memoryCycleRead(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3;
     const addr = (this.ix + (0, signed_ts_1.signed8)(d)) & 0xFFFF;
-    const op = this.read8(this.pc);
+    const op = this.memoryCycleRead(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3;
     this._executeIndexCB(addr, op);
 };
 core_ts_1.Z80.prototype.executeFDCB = function () {
-    const d = this.read8(this.pc);
+    const d = this.memoryCycleRead(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3;
     const addr = (this.iy + (0, signed_ts_1.signed8)(d)) & 0xFFFF;
-    const op = this.read8(this.pc);
+    const op = this.memoryCycleRead(this.pc);
     this.pc = (this.pc + 1) & 0xFFFF;
     this.tStates += 3;
     this._executeIndexCB(addr, op);
@@ -3774,7 +4042,7 @@ core_ts_1.Z80.prototype._executeIndexCB = function (addr, op) {
         this.contend(opAddr);
         this.tStates += 1;
     }
-    let val = this.read8(addr);
+    let val = this.memoryCycleRead(addr);
     switch (x) {
         case 0:
             switch (y) {
@@ -3806,7 +4074,7 @@ core_ts_1.Z80.prototype._executeIndexCB = function (addr, op) {
             this.tStates += 3;
             this.contend(addr);
             this.tStates += 1;
-            this.write8(addr, val);
+            this.memoryCycleWrite(addr, val);
             if (z !== 6)
                 this.setReg8(z, val);
             this.tStates += 3;
@@ -3825,7 +4093,7 @@ core_ts_1.Z80.prototype._executeIndexCB = function (addr, op) {
             this.tStates += 3;
             this.contend(addr);
             this.tStates += 1;
-            this.write8(addr, val);
+            this.memoryCycleWrite(addr, val);
             if (z !== 6)
                 this.setReg8(z, val);
             this.tStates += 3;
@@ -3835,7 +4103,7 @@ core_ts_1.Z80.prototype._executeIndexCB = function (addr, op) {
             this.tStates += 3;
             this.contend(addr);
             this.tStates += 1;
-            this.write8(addr, val);
+            this.memoryCycleWrite(addr, val);
             if (z !== 6)
                 this.setReg8(z, val);
             this.tStates += 3;
@@ -8670,6 +8938,8 @@ const ROM = Uint8Array.from(atob(ROM_B64),c=>c.charCodeAt(0));
 'use strict';
 const $=id=>document.getElementById(id);
 const m=new ZX84_LIB.Zx8xMachine('zx81',null);
+if(window.ZX81H7Install)window.ZX81H7Install(m,ROM);
+if(window.ZX81FoldPreviewInstall)window.ZX81FoldPreviewDiagnostic=window.ZX81FoldPreviewInstall(m,ROM);
 const can=$('screen'),ctx=can.getContext('2d',{alpha:false});
 const bloomCan=$('crtBloom'),bloomCtx=bloomCan.getContext('2d',{alpha:false});let ram16=true;
 const image=ctx.createImageData(320,240);let shiftLatch=false,shiftHeld=false,shiftChord=false,active=new Set(),q=[],busy=false,hinge=0;
@@ -8737,12 +9007,27 @@ restoreScreenShare();
 
 function boot(){m.loadROM(ROM);m.memory.set16kExpansion(ram16);m.reset();$('status').textContent='BOOTING SINCLAIR BASIC...';draw();}
 function draw(){
- image.data.set(m.pixels);ctx.putImageData(image,0,0);
+ // H7.2/CH21B: the CRT receives either OLD H7 or (opt-in) the EXISTING
+ // unrestricted general M1 source, decoded by the SAME conditional H7 decoder.
+ // This normal 320x240 stage and CRT/bloom processing remain untouched.
+ // No CPU, ROM, RAM, m.pixels or original #26 renderer changes are made.
+ const h72=window.ZX81H7Diagnostic;
+ // sourcePixels() also labels ORIGINAL_26 whenever source mode is disabled.
+ // It does not decode or replace any pixels in that mode.
+ const source=h72?h72.sourcePixels():null;
+ image.data.set(source||m.pixels);ctx.putImageData(image,0,0);
  // Purely visual duplicate for selected CRT modes. The Original mode performs
  // exactly the same one-canvas drawing as v0.7f, with no extra copy.
  if(document.documentElement.getAttribute('data-crt')!=='original'){
   bloomCtx.drawImage(can,0,0);
  }
+ // CH21B G2: observe the buffer actually delivered to the native CRT
+ // AFTER its original paint. Read-only; no clock, image, CPU or CRT edits.
+ const probe=window.ZX81FoldPreviewDiagnostic;
+ if(probe&&typeof probe.onNormalCRTPresented==='function')
+  probe.onNormalCRTPresented({origin:h72?h72.frameOrigin():{
+   requested:'ORIGINAL_26',shown:'ORIGINAL_26',passId:null
+  },sourceBitmap:!!source,cpuT:m.cpu.tStates});
 }
 boot();
 // v2.5 diagnostic instrumentation: retain the precise same 20ms target, catch-up
@@ -8771,13 +9056,29 @@ function updatePerf(now){
   'TAPE WAIT '+(m.awaitingTapeLoad?'YES':'NO'),
   'KEY INPUT '+m.activity.kbdReads+' reads (last frame)'
  ].join('\n');
+ // Bounded 1-second performance sample, only when existing PERF mode is active.
+ window.ZX81FoldPreviewDiagnostic?.onPerformance({
+   wallElapsedMs:now,emuFps:perfFrames/elapsed,drawsPerSecond:perfDraws/elapsed,
+   coreMsPerTick:perfFrames?perfCoreMs/perfFrames:0,
+   sidecarRenderMs:window.ZX81FoldPreviewDiagnostic?.getStatus()?.lastRenderMs||0,
+   longFrameGaps:perfLongGaps,catchUpUpdates:perfCatchups,backlogMs:carry
+ });
  resetPerf(now);
 }
 function tick(t){
+ // Programming is an HMI operation, never a ZX81 keyboard operation.
+ if(window.ZX81ArcadeController?.isProgramming()){last=t;carry=0;requestAnimationFrame(tick);return;}
  const raw=t-last,dt=Math.min(150,raw);
- last=t;carry+=dt;let count=0;
+ last=t;let count=0;
  const timed=perfOn,mark=timed?performance.now():0;
- while(carry>=20&&count<7){m.tick();carry-=20;count++;frames++;}
+ if(tapeJob?.kind==='EAR'){
+  carry=0;
+  count=advanceEarFrames(tapeJob,dt,()=>performance.now());
+  frames+=count;
+ }else{
+  carry+=dt;
+  while(carry>=20&&count<7){m.tick();carry-=20;count++;frames++;}
+ }
  if(count)draw();
  if(timed){
   perfFrames+=count;perfDraws+=count?1:0;
@@ -8812,11 +9113,20 @@ function refreshShift(){const b=document.querySelector('.key[data-k="SHIFT"]');b
 // games polling INKEY$/the keyboard matrix missed many forward-movement taps.
 // Maintain a real hold, with a 125 ms MINIMUM for brief touches. Serialise
 // quick taps so the ROM's 50 Hz scanning still detects each separate press.
-let activePress=null, keyGapTimer=null;
+// RC2: overlapping holds bypass the BASIC tap queue.
+let activePress=null, keyGapTimer=null, activeChords=new Set();
 const heldPointers=new Map(), heldPhysical=new Map();
 function queueKey(k,isShift,hold=false){
  const ev={code:keyCode(k),shift:!!isShift,released:!hold,minElapsed:false,active:false,minTimer:null};
- q.push(ev);pump();return ev;
+ if((activePress && !activePress.released)||activeChords.size){
+  ev.active=true;activeChords.add(ev);
+  if(ev.shift)pressHardware('ShiftLeft',true);
+  pressHardware(ev.code,true);
+  ev.minTimer=setTimeout(()=>{ev.minElapsed=true;tryReleaseKey(ev);},125);
+ }else{
+  q.push(ev);pump();
+ }
+ return ev;
 }
 function pump(){
  if(busy||!q.length)return;
@@ -8829,7 +9139,9 @@ function tryReleaseKey(ev){
  if(!ev||!ev.active||!ev.released||!ev.minElapsed)return;
  pressHardware(ev.code,false);
  if(ev.shift)pressHardware('ShiftLeft',false);
- clearTimeout(ev.minTimer);ev.active=false;activePress=null;
+ clearTimeout(ev.minTimer);ev.active=false;
+ if(activeChords.delete(ev))return;
+ activePress=null;
  // Brief inter-key gap prevents successive presses merging into one press.
  keyGapTimer=setTimeout(()=>{keyGapTimer=null;busy=false;pump();},65);
 }
@@ -8837,6 +9149,12 @@ function releaseKey(ev){if(!ev)return;ev.released=true;tryReleaseKey(ev);}
 function clearKeyQueue(){
  q.length=0;heldPointers.clear();heldPhysical.clear();
  if(activePress){clearTimeout(activePress.minTimer);if(activePress.active){pressHardware(activePress.code,false);if(activePress.shift)pressHardware('ShiftLeft',false);}activePress.active=false;activePress=null;}
+ for(const ev of activeChords){
+  clearTimeout(ev.minTimer);
+  if(ev.active){pressHardware(ev.code,false);if(ev.shift)pressHardware('ShiftLeft',false);}
+  ev.active=false;
+ }
+ activeChords.clear();
  clearTimeout(keyGapTimer);keyGapTimer=null;busy=false;
  document.querySelectorAll('.key.held').forEach(b=>b.classList.remove('held'));
 }
@@ -8970,6 +9288,28 @@ $('info').onclick=()=>{$('dialog').classList.add('open')};$('close').onclick=()=
 // Local ZIP extractor for original program archives, with no network or libraries.
 // Use the central directory so archives with local data descriptors work.
 // This extracts ONLY the selected .P, .81, or .P81 payload into RAM.
+// A real scrollable in-app list: Android's JS prompt truncates long archive names.
+function selectZipProgram(candidates){
+ return new Promise(resolve=>{
+  const dialog=document.createElement('dialog');
+  dialog.className='tape-zip-picker';
+  dialog.setAttribute('aria-label','Choose cassette program');
+  const title=document.createElement('h3');title.textContent='SELECT CASSETTE PROGRAM';dialog.append(title);
+  const list=document.createElement('div');list.className='tape-zip-list';dialog.append(list);
+  let done=false;
+  const finish=index=>{if(done)return;done=true;dialog.close();dialog.remove();resolve(index)};
+  candidates.forEach((entry,index)=>{
+   const button=document.createElement('button');button.type='button';
+   const format=document.createElement('strong');format.textContent=entry.name.match(/\.[^.]+$/)?.[0].toUpperCase()||'PROGRAM';
+   const label=document.createElement('span');label.textContent=entry.name.split('/').pop();
+   button.append(format,label);button.addEventListener('click',()=>finish(index));list.append(button);
+  });
+  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='CANCEL';cancel.addEventListener('click',()=>finish(null));dialog.append(cancel);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();finish(null)});
+  dialog.addEventListener('close',()=>finish(null));
+  document.body.append(dialog);dialog.showModal();
+ });
+}
 async function programBytes(data, filename){
  if(!/\.zip$/i.test(filename))return {bytes:data,name:filename};
  const view=new DataView(data.buffer,data.byteOffset,data.byteLength);
@@ -8998,11 +9338,10 @@ async function programBytes(data, filename){
  if(!candidates.length)throw Error('No ZX81 .P, .81 or .P81 file found in this ZIP.');
  let item=candidates[0];
  if(candidates.length>1){
-   const list=candidates.map((v,i)=>`${i+1}: ${v.name}`).join('\n');
-   const choice=prompt('This ZIP contains several programs. Choose a number:\n'+list,'1');
-   if(choice===null)throw Error('File selection cancelled.');
-   item=candidates[Number(choice)-1];
-   if(!item)throw Error('No matching program number selected.');
+   const index=await selectZipProgram(candidates);
+   if(index===null)throw Error('File selection cancelled.');
+   item=candidates[index];
+   if(!item)throw Error('No matching program selected.');
  }
  if(!at(item.local,30)||view.getUint32(item.local,true)!==0x04034b50)throw Error('ZIP program header is missing.');
  const filenameLen=view.getUint16(item.local+26,true),extraLen=view.getUint16(item.local+28,true);
@@ -9021,11 +9360,12 @@ async function programBytes(data, filename){
 }
 
 // ---- ZX81 Fold v2.7 real datacorder. ZX84 processor, memory, video and key handling above remain unchanged. ----
-let tapeSource=null,tapeJob=null,tapeTimer=null,tapePaused=false,tapePercent=0,tapeSoundEnabled=true;
+let tapeSource=null,tapeJob=null,tapeTimer=null,tapePaused=false,tapePercent=0,tapeVolume=0.65;
 let tapeAudioCtx=null,tapeAudioPlayer=null,tapeAudioTimer=null;
+let earMonitorNode=null,earMonitorGain=null,earMonitorNext=0,tapeSpeed=4;
 // A 5.09s recording supplied by the owner; mono MP3, 24kHz, 32kbit/s.
 // Embedded to keep a single offline HTML asset for browser and Android.
-const authenticTapeAudio="data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAASW5mbwAAAA8AAADXAABRYAAFCAoMDxEVFxkcHiEjJikrLjAyNjg6PT9CREdKTE9RU1ZZXF5gY2Voa21wcnR3en1/gYSGiIyOkZOVmJueoKKlp6mtr7K0trm7v8HDxsjKztDT1dfa3ODi5Ofp6+7x9Pb4+/0AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJARGAAAAAAAAUWBrl/yiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/80TEAA64as13QxAA5ACGLU4d3d3d3REREREAxZoAAAhATB8HwfB8EDgIAgCYP8EKw/90EAQd+oEP//yjhOD7//5c/EDv5NLDAADIED5jAJ9E8iCkgegkA9RLOCCK4NL/80TEGBeDEs2TipgASrosd6+tXU3nvjhJ5aKKhNyHWJf6RSZaKKpw3+o/6Qy5cvzyY7SK+miofRb9b+mOt/V8qn/X7D9+/yke9atL5me+23yV6QPUArP1o55x/VNtKUD/80TEDRWTJvJfymgCDyFjfsh/nCiSqLf61VGwnqyUISX/7bjtCuMkv/+ZE4OEyf//yQS//u9IQwjJqPU8bIL/6jheDfCVHi3/+suhdEn//8xNjI1Jp+oDZgDU4weLjo//80TECRPzJt5+aNui7KQdGtUxpAOgpUm9arfnEx7I9qPWksxKhpUMyv//qHi0LnuT7xwYWoLODor//1Ev//9EagTboq//1iHX//84ID//+dLUZ14DeADZJ5vT0w0IwbL/80TEDBUTJup+AJou0w9HrP6L2f6hvC5FjoVsl6anLg85JFn//qNwzH0DlCinoXUYlxEepwXlf//Nf//qJ4ek1LS/+tBQXUW6S//+Zg2k///nS1516gBYANTjB8uqj/r/80TEChPTJuJ+adr+61UKdYFyb0288w1H+VJBGOE89k6M42HQihct//9QkaaYWYcl6zEICdCSByf//J3//aoWI4Fq3t/6QUBLL//+On//63zN6gNqARUji5LPDdYUXWz/80TEDRWbJuJ+AJoq6gH5CkmqpaSSCvyaMgOabMp7e6B9IkxAI+n//7cuBN2vNqVfnDFkh6nBIK//+d///REgx9a3t/qmABmC+Jq//6QXN///rPoMVvUAVgJrUShRUf//80TECRP7JtJeFJS+kEK5YYpiAvpdUil9X+okSQPoL/0lomxFZFCXb/99IzEdUdmPY7vU0gJkFCf//GH//fDAC1nr/+igthq7f/8qEhf//qXZBe4CxgKP0PBN0f6kWpP/80TEDBV7JtJeghuiJLKKRkAMEkySPoK2+RxmMgZqZVlekxiZEaoVhX//0BkbHQLqsP9YhA+p4dKIyv//l///vWNQWaSKa//8XVv//5UBcof//Okd5W8DZgDY4xnLzw//80TECRIrIup+aNui9NnbXVh6PWfoLQrf8pje3Qq/sfl4s//+46pxBuiNPMqLEAIuWK//+e///MxSc0N17f+4mIi2f//rEqf//8+86gBWA4/g8FFRZValmdYAaSne+9L/80TEExIDItpeA1ROv5UWhDmHmf0Y4fCqC8oVyX//6heeS0MPvzzC5FHE//+Pv/+2Houtdv/0Bwv//+Gjf//l2jMARgJnYOgxQOm71zRywCHkFp9P+pINX/5xlB+FAoT/80TEHhGrItJeBJRO0b//+qBR3JJO6/dT7NFCf//K///kIQMXZG/+pgEwmW//5QBt///x3K0ARAKK0PBRUUUdGkxiBGTVzfRHRP0Go1/9TlNJhZioO//+h4XSz3LOpx3/80TEKhJDItZeBJROV55pUxIoT//4w//74kAQs///NAnGv//yoef//y7qLwBqANkiicuzAmSIp0gWw/dumo8il+VGZcX7/1qOyJ///GSzNd0El62MS49KWK//+X///x//80TENBIDIup+AFpKhg3Rf//UIKb3//5gCuof//kdBisD2ACUYxnKzw/IA1KRzlgpj1vu+37gqLP53qhzDePhR//+Ct5HKOiJpOLGuKkUf//t//+eHXVZ6f9zTgpAip//80TEPxHrIuZ+C1SG/+ET///lzEF6AGoEr+DxdeCgFKdYKyfps+n1/rNh5ofX1I0jEd0f2//+slNqFaCfdbInD8jK//+Xv/+zqGcey2ZT//WoMBstv/+iF8b//8+ksrr/80TEShJjIuZeAFpKA1gCr+EwVcH8QZCMGBnATEKeYXSv0IRoPTmf/Z5GFxEkv//6kAT9ZNU5LMiGkJYmjn//5D//9CEDjOp73/56ATBZf//ygA///9B2ugBGAqtjMFH/80TEUxLjGt5eDBSiQf+pK66SJiBGTWi/SUkpH9RVJx2f+tJEuk8OakKQG03/77HRQVSUQQSHThBGEkyyMr//5V//3x8Dy3//nRAyM///nRPv//1H87UDagDZI5nMro//80TEWhQbItZekNui9brLi2Mq6QK4bX+my0EvlRmOBFSf9F1nSoR6hDIf//jJQlxuU2eNukzR5qyMr//49/+v3PoohiCrpIqX//TDqbr//9AOa3//1H86AHYAmOOZys//80TEXBT7IuZ+aZuiD/nldc5YIY9b1Imi1N9RDJcsdepfdFIvHhuksRn//+J2+WblwqrtqI2b0RrIyv//of//uJF2Wtv/Ws3C6CvX//3FN///qPsontUDgFmwKgowf9r/80TEWxRbJuJ+alui9alkPYpgaojvZNvRU6v1mxXb/10i6Q5Ydcq///WQTeEcen/aLFPpRUOJ//8m//7UCuDUf//6B5//+oIH//6FzIvZA2gA1OMJyq8P3rU6dF7VAln/80TEXBKzJsW+mZWiCr2u1vnTQZKS3VWr20yQk0///9IfVyWH+KjzuSkRsYocn//zf//x0CjO6N/+4LgY///oBP//9C7qJ2UAZgOL4PFRUf95ttSYxArTWikvoj/0GA7/80TEZBLjJuZ+aY+iPbunU40ajYHMIBn//6g6sQVroqnK4+OnuWKgxP//nP//yYHlnb//REDLv//1jDf//qPrnWUAeADVZwfMrwY4vVKzgABed7JdfxKKiCITj0of+s7/80TEaxMjJtpeidr+E+RG///KO9Otm9EoOXzNZYr//47//93WsVBL1L3//TE1Kdv/+oTlv//qPtOsAtYCj+DwNVH+pab1JqOWArFjt++/0iGOqLt/Ut0jUhT5Z//+Mt7/80TEcRK7Jup+AppeXDU5vkwgQFEqOf//mf//nB+5u9v9Z4BgbH//+gK3//+hdpVqA2gA1SeJ06+Jkoa61ACl7/nP/KicCskUge3opw+FUJUR2//+oiGuczpNoZICEin/80TEeRJjJtpeaNWicqHyf//Jv/+2JYFzo7v//B4y///UGz//8oXdRJLVAwBZkBgdz/2XwllqSA2yMZq9V3V+dNEVf+1jMkEwkot2//9RN0aWpDukiowPFYkFf//Lv///80TEghMbJup+AFQm0VJDSFgikg//6mLR0Tb//WcFj//+cPvOsgBYA6thMTXQzHqJGIIVGil2ZX/LRI2/1pIl0vEVkMP///WLie7mlOtdbIJIGRw6Syv//q///QHmfQT/80TEiBNrJsG8DlqG//rOLDrlW3//OiUv//zh9p1qAGgA2SOJ1M8P/mV1oAAL39Bw0+b8TGji1/q5E0UBHFTf//gjs+shVCzi5EEsTgxP//jv/+rd2YVBpSM06Cv+ySz/80TEjRLjJt5eAGBKJKL9f//iJb//5x2nWgPgANjnmdOvBmQwA8sVz1n+fTT/lMTI1UYdD1pJHh5T5Z//64y3p0mUvSU7G80YrHRX//y5//3zIM73b/6kFCaEe///SEr/80TElBNzJup+Udr+3//+cfOtAFYDi+DxUdBN2BZnTADaU6bP6X+s2HOg6H903LxiMZYs0f//rHBoTyKTGtlumx00lY6K//+f///H8OJ2X//sIY0T//86E0R//+VH3nX/80TEmRL7Jup+AFoulQBsA6/jMZlQIcJnBUBTIUF+he/zpot1/9rG5cjtKf//1DtVWyddXQWpSZidLP//x6v/69mdIPoKQikdON/60kBMxRPt//1Ej/yMkgLIA6vg8S3/80TEoBNTJtpeAFpGQf6SohhMzVRVNnzTjczdP0HBNJzP6KcaPRWAlQKAbf//UGrKK1VKqY5pUhJCOI4cRv//Kf//mBxnb//gyb//88EJ///lHkoAVgKLYKhQwO+XlOL/80TEpRKqxuZeAFpKaMgACCEyXpoaH5xEklt/opol0iCDqDsaf//kbWrUmhTZ1GpeNSkVkZX//qJ///fFgMKozSZ7/6sS0Ttn//8bP+RkqgOAjgMBEf9kzJbrOC6RKoL/80TErRNzFtZeFhSi1cTQ+z+t/9RXP//W6RdIkwuMTR///URPbONX+NBEBAYuiscb//y5//+Tg9ujv/+gIIWt//6hM3//+ceSAGoA1OMJi66EZxuZ1gTE3u3Xf/WUh5n/80TEshOSxtJeAZpKo+mr6nMiaNUZ0f//nRPNlNWtrWOOaKMysjK//+U2//2x/BzH2Sv/9ag7EFP//zomn//5x5IDQFm0KgxMbbsXHLACdFxaf3X8qSEP/zFNJwvFAlD/80TEthMDFrmcoNuitt//6CBMk0u6qk5jUF55g9EcPk//+S//9sPQvLq3/2PNCWGv//yAACZ//8XO6aoAaADUoxmKioTRMmtSnQGujNTu7n3/LBoTlnMT+aPSIQKBMG3/80TEvRMDFuJ+AFpG//7KBcfZzKVsjo6kZMLxQn//yL//9gSZ//9FBlf//wpv+RkqAsYCj1DwUVH+KYUfMG0IAcOWjvmsn6i4hGC/+7GkAroGRJ//9g0yZLTTLrUbC47/80TExBMTFsm+BNRPHgvHP//xf//3wqA0sqq3/541D///8Djf//KOTKeWA2YA1OOZy68P6nrNNc5YM56z9Jd/6imWlFL/UtI2Lo3S+Rv//qGD0NS7yX46tCy4UVln//7/80TEyhHixuJ+A1ROYf/98fgs3Rt/+yg6Jf//OCN///nHPrWeA+oE0/N6fuH99Wa/gC9e5P/UWzvOHxc6oQruoVC///1CGVQtCpwrXYIdPf//v//+shT17GCFOpDQQQD/80TE1RNDJtZeC9SGrhsfppv/50Tah//5zRUW2kKxh64wJmcpejcZm1dcCBJnNkyvJwsqvsO7hLOhEWx6/C+3hjT3VT//b/ox4oALLmH2VFY6M5FkS7K6K3//7QAi6fP/80TE2xNDJuZ+aZui6MhSSfayv7kVjn9NCN+AqhtmAKWRH/kfxbyzpVXpud436gV0rLa53HlbJkgOi4XzHXcWPiG/kgRHlVhXM9ESt099Wxr4zvOKZzf2iU/fX/xrWe3/80TE4RIbFwJeKNuiobvvXf9TMqA/RxVf3/y0hmOykAAwDGMH8I6uvzMI3SUrUhCxMWIMFmkisKfsVq3KhZAgMCID10wFE31hq8y9GNjanqLJLRiCmm/t2b///9VRfZn/80TE6xUKxwJWYcUuX26bGvmJDCEKpjfhS5gJKrlFMoERPaUA8GyPMV1lQnEiyYZWQgNASLSNVJ6rubtGJOa8vdfsLHKhyimxJlI66OxDFYoo5lb0Vymb////yO73V1v/80TE6RT6RuZKeAul03ldgjkqjIcTFUOe2WYBUgaK1aREECXijAPvhiucwCMLLhPTG8nES87npuvWx6W266tzDOwGGujGO0t6bzlu+RhQktHCCko+Nw1b////5ZG8IjL/80TE6BRKSuY8SMVk5DWKUSPw17nDUJF7ZtpIerdUMhAzRuAd30hcwSWDGI5SJkKQITHYqyZ5ex87VrTGvEs5oZ/sazdm1//uPnDkcu5W8tm7y////yY3JuShEI0ThoT/80TE6RVKRu7eSYR8XOpeAgA+ozR7r+RN/fButadDUQgGsoM9mzyWlrLVhAOre3e0rtiQkyJTejVqt/NOV3rStLX3LlYbWrS05nFTNzqlsBamNNVL8yzI////76r9vp3/80TE5hPqSu6eMEuorWZp1kFYOSUh2Wva1HhT9vrV+rzAUSYTnN3tLC7sHYPAbKzSAdgZE8hAWnnDA4oWrGVBlQ6PPvKYQMx8jMZo8Lf56NWVdQfkaVjb7ELX////yS3/80TE6RS6SvK+MEelH2K5qzubfk8Neu5aK1QCH2JGKpZhIhMHJsPRfXFyM2RXcOtrcqlbcUfKpMKRy23y8qm3tQhHt4NEbKJAfKLvaIDfgCkIBmQPVyf////5SRzfR+X/80TE6RUSTua8YM9lxttl4UISvD3n//sGR6bT1fOGABUEHgnU0lSgm22l4PKutQZPExwhYL2AYjYST7+sSrQq0Nw2SgwDb86l+uVCs7lGqgEzkGVzt75v///9a3LRnyH/80TE5xTKSuX8YYq8t3P6ysqNnhkmZi0RUSo0QsASsaRECYlg211HovSiFsl0HWmWV8s5Sk4PextOj5Oksui2Z2t8YESLar+VMIQ/MmUfOYXcJ8RsNibP////3dSVulr/80TE5hPKRuq8SE1xRZmrbuZ2nDUuXzK9P1kIQpxBqriTIQgLJoEjaapYHgJHwr2GnrR61wtNDRMWpVpaEWttqo5O5LpJM7YyDWRy/zaMt2YRFTuV5XVtSHc3////eib/80TE6RUqRt38SI9wiZf+ldkdowKnYkPwfL/em0fyplMxkStEYB6cs0UGSMc2iJRzGHxRLC3DHpmlsav2dZ8LpGMmdwyFh+ryLrztUe8VDJM3CLPV8rrdG////trR0Ir/80TE5xTStu4cSgsutGWzrqs6JwVyBu5M3QAxBTW3QyMGCl32EkhoSh0NmSVQyUGWQe5qHiSSRAUVkPpcmkJkunl5Q9cJRNKSLS0MqVNRXQ82h5DsXCy35jZnf///9Er/80TE5hRyRuq8SctBqf3haKvu93eq+LNfUI2tCUZqQhp4SFwgtc8SABDnfKCjCUfM2fWSbDY+SmUBKqIAg4obkSlwuXZZTGK2VapOYXaDFN8eRjamqTDCkwQw53JjTDT/80TE5xRaRuq+MgssjH5w8FggOMJFPVVo5z8y////n1eejMzKt3e5/ORkOPcSAJmPtYqTvSP7g7t81YZIUQIBcJMVzFm6ewcYiqMDkCoZUvNI8XmKEjSClOWZCk8WjIj/80TE6BaiWurcQFGkyFRpO0HjMR6dqDHbqqwujCsuOa6odjiUIrMQPNdYlIxPBBAD89U+u5uViAgRUv///01axTDTOpWah6u7nYrK7oLBiytM5nbdLLe6hxBQYqZUIYj/80TE4BnSSsn4ThUlAuWCnImUKA4F6FkYpGzaqJDXWxUhIgyosjaiuTR0nRRZXVWMqtIptjAtev3EmWjzGCIYTScxwEhrN46u7kZv///5udWrx/jlIcuj0p1wNbZ4H6b/80TEyxzqqtbaewr13UthQgDauGYyBJFWOMC5Ikk4ImBKpydDQgoipsoeVXEhZLmYSubNx/KZKI1+BKn3WZiD2Up7MeUYG0Kctbcr/////RrKyBiGkdtkIrxmna8Ccsb/80TEqhciRuK8SIdtMpAjuNaAJasZ17VjIQGadiUA7TfpSRhyVlTqzNRbtWkKfvsVPFFNp7HnC0bSPZbgiBtnMtObnThSUZVOfk8tU/BmeVP86X////gZorxX0S6Vrqj/80TEoBXCZvLeSYR9GJpGuQEU0RAYDdX6xqa0nI3AMkuij14lJxoQszGaJTqYeaPSh7+nH72bWbZ3RQNvbd1jsx7IinMPZK8jzN////sk9NF2aVWO6+hn9Q77Hy7iDUT/80TEnBTKRvLeSEuoJnBampX+tOa0nG3QPwNFIfZAPPN5miNRbRSpWpgyQdhRHjmLJnUfobvyvdTu01YkxI2U1b1Sv////dm5dWtZndCUo6/h7stYVXKA8TcUEarZsqn/80TEmxMSRxI+MUVCqf2oB6BQQMo6AL2oGBiA1QcwgZSRgpDQUIEvNDYpSw4/5682ZlKLZiswMJppt////lYtFJTPgMKG4v341fbSHNiFio0DVYggAIIGDDEM9QKVLln/80TEoRKKRxI+MMqyqZal4DHkyZGwc0MTsJyZ0NTD470+4LOysi2c7PHmYatkkJxNJaf//V0Xkd1rwuja9CVD0S1KXqZTIkDRWbdA0PjTCZsASjSDlS1GU66apzOdbIb/80TEqRIKSwo2GEVyt/kTltpYIlprnuQQKr1Kw/O1dmoxXT////3rvV91RrUJW3XQWb1qOHkj5ctYqph0IgLKdidA9bx9qE6GuslDWHbMXLVbsyxVjnuJk7cuiVlxNz//80TEsxD5FuqUEMwIfofPhP3Yeqz2MfWyt////s7fNq3u2v/oIRfoUapg+liKqGMiCWFIMbgkMLEwOJmmaOLrEUyCcSmKsXZ9VNLVLN81VIJvnnto7J3gtZ3NGhE8asL/80TEwhJiRvreGYpcAi3f/xV41s0Za8JrAqh4Ua0Xj6B+5tWXMhEA1th519h4VM2mjDE4/sIGF6Q0zs7e6KJ+5kHJO5IxrIR2k0I6z9BcToVH7Zn3////1etXZ1btsTn/80TEyxFiRvreQMVk62YilBkPvLb6rbtyQYqjMgGAXFhSt/qa1S/IaYPY2qsvInK7A4DSi6yXY7aN+XJZzd5rRRz2wZD4TMGYqvbKMBEiAWj/qd2////8lc2pb97Ee7H/80TE2BIJHvKcCZAAUZLmYCDXLRXVqmqeqOiNRBIfsjUiAOlYQcM/30S2SYDK22Cte1EQ/CTU1ulPrRCbeqyu1ScPfc+PVHxXJFlRA0cIq377BhD7F///VXaioqpOubX/80TE4hJaSu6cMkrJVVUwhjuzG2dQqd1ja8MvN/1Wl/GquSIQAYB2NUDYG1DdZIHxnUyQ2YhgdDBaEUEqAbjkjbMmOdH8/38toWnNwYhDpEbZ4WT////qSaX+2T7CQXX/80TE6xW6rua0SMtJc5TP/x73jaWJ4UUKTt7qumMBAMhR1h4ikUBU6TSJ0hWmckkSo3KrxQPfSSPdSoSKqU1e5UlKRzrh8JbUqrLzp7LJzYjk+pfTThU9zLIK////yMD/80TE5xVaRuqcMMVlgGZSdhPZWKoYf24ckgB1nds0XGCL/zBLXt+qmmcjVeKWyUD9ulcvIRZG7IuDhmjFHuvvU3xuujKvm6TnhYESWbkodSsEdEiFONuqxMj2////uyb/80TE5BMiRvbeGEekjHs26nuyPazJyLOAy2TKila8NShqZJWZMyIIJiSgHrIoxJ5tqeMk2Wk2F+lAUmlB9VpJRSqFHCY3F8srKW19GR6bOLD8KaJd6brVv///+uuh0Er/80TE6heiRurcSEelvazF96/x3T72773wgZdWFrbJhUQG0j05AI+GFBMSGd0nUxhRM6zqVJNwSRsokd5PYVU1JSSIFXS8LPS+QftU7tbnYhjjlqPN77M/////qxE0s5D/80TE3hOqSv7eMUUgrz5fgRU+wI+iVIe80/RofB5rYLJqlWIjCAomw8uZOci5IIWS4LFGVBgfGEBKItmsh1PZDnU9WN7XIET+onl6t4/umiRjIOKVUn+i////88hZobz/80TE4hM6nu6+SMUFvn8jkoyXBCVD+SPVkF3IiTAABocP4k54lQQG67miqsjaDRGuyqOjQaSZIWjKNnlsIyXorbnaNHoHBGM0FxXknqz4SyTaWJU9Y+ltfc3OQqZ/////80TE6BWSpvbeSIds8kw/I+ywliBB0l5CPBF5ZgYJb3v5hn8qaTMBAGjQdmBQQCVM5Zm06aszR8LwEZEgOXt3j4lnz/XjIAjGYtK40rAtDRFUPrPP///+7bRHaeS39Kb/80TE5BNCRu68QEeoUQIwSm9wn2nDRMbu6pZDMgR20HvzUDCXxDTD4prTFoNGCM+Ax8kCgCyzSUo/WQSmqPTbJKX97p78OPTzaesjDCjCItZfpqZv///69WqViEfs+p3/80TE6hbSRt6USFGpPF33BQrQ9PN/mn5gGQerlVEgB0YJl3uLa5D3tUpkqhq0ro0zozXNCcWVLa2zz0PIy9enc0cb9two7k2d/6NJLzUMzyDirJmFDjJrf1pL////2o7/80TE4RHSRu6cMEdVQe7RVCTa6kPaivRQfpe9jdS1Y8R7gIW4ZCFAil45APkGEsDGDGT4ekqUKMwkGwMcdLkWkNeszpu4/1GI6Zb9nooNmSbX/8yS////w7UcoQk0E/L/80TE7BU6RuacSYrxshWsgLDCFV3bN1NKx+q4VlEHEn03AIkhiQyuIAjCIkHK0tbORNEa5JEkknRZwNEWeeKx9x708cjii0Pb1mXdTCvJE06eRqt+z5uMxf///l6skTb/80TE6haint6UYYtlFFNlmdA3N2w0LKuJGHBAfBvKTNXIZkKaS0ToHYQdNqD4xEaBNWDKxAlDwMIozRKGhpOgvWFa7hyEEudJtyK7UOVPM0dU0z9H////5Fvq66rbyej/80TE4hJqRvreGEWp3i3xOn0yoIhV6aZTIBA9WFway0Copc85qbLboTbTRQNpnQVaXMLIbSJZL9dRSVVspTVM5cfDZVWTuNbBnbgmaf5N1leGAr////sgkyiraP5Lsmv/80TE6xYKRvLeME2oY01QnVcVVRm9jYrNHr1uqQ1xZCWkREAAgaXC4LDoYME0khCCByc2WSBhI4aaGiT0SGPUaXjojs9xAZ53aI0IQmqkYk7ob8jf////TzGV9+1b6Kr/80TE5RJCRvq+SMS41vHdwqrTpIrNofGwAMJ/tulbCPokyUqu4zBwhVEgiDKwrIBIQyQibRdYaZKZsScjx8IkA5lQthHKMmJNpHI4inJycpyVrX+85kV////+RNFTMwH/80TE7xcyqua0SEekmhCK6AbSz6LP3rjuuU2uW+eJuVb2RpFONOtuAb8fyWgYeCivuG4gJJEA0oNTSYLlI67K3VOXRbscmNZV1m3SRPqxARRY4Z0MZzgkb2U3////V2f/80TE5RIySu7UEYpcQ8rMQHo3/doVpQbZrnV3dgTuBFbEVYcgAABET3oyfZ2oXi0U8lEqcweJApy00QGURRZpHOCkEVaiWxYxczjcMWdu7jGqR4VBsJd0jmBdv91b////80TE7xdCYtnySEep/5lTaSWnmtduqaDPFlTCeou95JWXQiEIPLh6uwvRzk+LIoqUJjBxBgdKwRWKHCgqeby19oVKRwhAbTs7zQGcqWpkAkAg+0ViD//UBySE0mVaF3L/80TE5RUR+w5eMkUnz86aYonhSEjQZajkgMAQE8q8MmtBNZohHNZYnxcmPg8GSEJDRCB8INrqDIZiZRLipy68PZ0r4Na4ktSsTE1JL5ntFlGqwIIghZVbKitdf///9G7/80TE4xQSRuKaSMVkqpMjtWoqxjsiu1CIDLVEu17JZ6nKsdfQmHISGAtZw8S8kTycLEs5JZRpKnihiTbl0QtE/Sj8vC5RhnnlcWH77OZFO6M7NoYQKlVigqPRFQpdP///80TE5RKBIuq0QUdA/9UpurMlEZjF1dSvLe4hkdlu03Kj6rZ0M0lE3AHLB6YuSx9oLJ3WvWLQKKPJ1SAUrX5nZeyfCIHVHHnECPOuxdECxmDOIWkyH+n////920IoOBP/80TE7hf6ptn6S8tEK1ZEVDJ4h11PcYWtz9NsIbq1yXdjR1N/SYC8BeKSMlMIkxQSE7RSdJQUrtYaQrwODiFMWFDwo14WFE7r5nXKnnvRCOLDFAQx3e2siv////6ZCgj/80TE4RQSSu68SYR86HHeZCfZLNUpo51fMZ5CXlzIzBwAXKTnqEZBAol9t0DsbETZahANqEAJSE+NJf90YttKYAxDJbG00ZO4Gx27x69VmM3+uHiobCtt33qwX////B7/80TE4xOaOvKeMMUR/0ZgAEi6MyJNMItdrc90Gp7xi9261YYSAAdGD6payOq6BrLXXpcqukf0wSjRBYgacJm4j+FSCKJRWahgairS7hCnyVVZUJw4MANYw23//rrIvcT/80TE5xZCpvreSMTxVMiy4JlzomLFxGlTBRkKN1KnZmNK23pJgP7jiObZwrFMEwQibWUeaPZLZJ2iSg3eit9eSoZBjXKQareNdkyDVmlGOBCsodOjl2dn/////dZJjGL/80TE4RQSSvbeMEWpFYyyq7Kq7z9g16I2rvm3TMdxEpMEpiEAIMTQKwIxRyJQ2BOZJIEzA06+DRxY58ioLyF/XyGbBSePnw446deARMHgMxoTYlJe7/+cU6KNSsoiMKH/80TE4xNpIuaUSgcI0sGUkwasGvFkgM/FlZZSIBgCMmAXD9QJtupSm7JlyztOMgcJjYoKh4FkBoSMITbCKCvU20BTUvBYfMqM5b6ndK4dDiRJgOYVfWkn////55SoRGb/80TE6BXCpvreSYqZqRj2Z6tSJtlbano+V2V2RFCM6jKWYhBAgNGD0mkwz2yZvruVq4KJwRY2Fg0pFnNRtw1lN/nUprptGoHg3SPt8LydZ8SXOxKizuu2i/////0fdDb/80TE5BK44uqcGExg7p7W/Zy3DXI6U8iJTFuJUwALqwsLTRGsqeTaxiLKNJFNAaJnEQ1QgVEhOiRMSEns+eWd/HcPjPOfc3cifE9MrXgd6LcyyQ4LHP/6hU0xgcAx0Rr/80TE7BZqtuK+SMVEwwZjWngA0eLGHrJKFAFFAwCIJshkEUJaMbdA7EjD0iB80gZVmlOQQIMRRIi8UT11ykmGnbJvUQ4eDAmkxbsbEhOoWOIRCsUJc++j////+ujTXCX/80TE5RM6RubUSgtEzq4xio+/uxbRPvMf+3m1/6AMAaS1tXUxA1A0JwD3P5joCiNp2blcp8lERFmdKkmyKW5JkIZzN/Yshf7xrub846oDQzxcFL/////E0bP5VKfZHwz/80TE6xX5PuaUCkwcezLlLxd5YCFw2tWYQyAIBhKgH67TIgWoZfqEqJjJhVypOI7bCwMq0QHDymqUqajlSpl3QsWhMx2rq/W/I1kobda7TiW6735eTX////WAmZgGYWP/80TE5hUqRvLeMMUphJXvWmUBDYYAn7U0cwKGAaBt4lXLhCEB0FWpAOyG0AhoFUKEsYpqVvF9jFZxnhnVGYp3+FHvZ9UC1ZBhPl65YxXGRDm3vR////+bRPzM+2U3zqv/80TE5BISSvbeMEdwVROrh77ij4aHXv3KyZVDk9KeyYD9I1SIpII0+wikUD5TUtSZPcUZsVWHahjshFkMbDDFOuZIk7DlJHGoQEdR2e5mZHq////8y1oiIdikusy5jnf/80TE7hbSqua+SEWt6Oovc3R9+R1MqVBneJddlTEgggYRg9oJ8/BZEhkoSKMRKDRpNmBsDgFJXJHiAVjaxznQUvaes2tFSo1CyBhkbL3e5BUslqjTZzruG+bb///+qp3/80TE5RK6SvbeMUVBlI71kSyWvpcqUT1TmQtpAj8yA1nQ8phSIAfJgHyyzDaWbcYPUc8qIGoGSKSRsqxUVQ8Ck2nd9h8pczyPp31Hh1gY7j5/Z//kNFQYkzXUgC0PZA3/80TE7RVquv7eMMUset8ibUIQGMMV/qACBKwf29Ezy6FCiQJlytaHjZZt5CREwsRFRYubUscPGECGsMtToasLx1KN1A3RoHRBZZI3s6aRqn1Vf///9eSkrqREdDkUkjv/80TE6hZqquK8SYUQ7Pes4vpwI+ew1ke5ODVaaCIxAkcP6YBY9VpkPT4ACiuwFJswDBC0kJQdGhGC2sZp9y1pXGl9N5a4vPlMz+3Tj0UvDVEcEu1jSUIy/8v///++KIL/80TE4xFZJu6WMIcAkVJDeRI1fRssEsR0/LLCHnYZZNBiTyoKZniPmlZHAP+iHiNLF2Ng8FzhQSgt4QxG0BZZC9ETekXzxtGTlQ5a9ynnNgnLy7FGOcEjfp////+1Gdz/80TE8BZCSuIUSgUthwzM7npemk7qWsS4sIJ/4Hhx9bqGZyC5G+7eB/XYQxMiiabykzgnNgBK4IxmVBYJMlPhkCBQZo1IGRMWsHd6aeVO2AmWs5zv6mb////61uVHkdj/80TE6haqrt6USEepyWPZzqb2V6po600scxCW8eGM+6dVqYRBANFdqUD3+iHEaBpLFLLOJy52lo7EKO2l3V1vt7dBzpv4LGP+2IbyUqkyI8SEESKW77syNKv///+9NEn/80TE4hOaRvreSYS0aKvksXdtUFF9JMS447OmpJ1rNfWwADCuHqf0tIuuKV8ZWQOLJIO884CQGUKFqNwMliCK1UrN6rNyi1xaG30ryT7fYOmOEcg4GIpP1aV6r////Tr/80TE5hUSrwL+SMS8WIKmudGRjI3JetHK4YztQ1l1nPdnSo0g+ODOqut2U1rbl13Alg4mgjUaSo8qWt6KtEobydFuMqGrRmfRGrvGBnVEScraFaRVMLFnZrPs3////9X/80TE5BQiSvbeSYR9vMsEdufGMukRWXeUDn6acIkSTt+QX3rfqoQzAJjhLMugnIYNnlPbRNv5U0zARsiMmJFQYX3YIbx9ttprOqGUNIWItdNdKQzWIVxcMwpyOook6cv/80TE5hbKsuH8SMtl/////ztbKsi5n3vS9yJAntg++Nt15qcnEka3VCFBaJUBnsrSCaaJQF3mt0xZe1hKRpZ8C7qq1oM7RW+yhHjk08faqvWhKWYYKWIRCZ2ndf///9X/80TE3RPipwbeQUdRFaiOm9ndEt1OitRAyW7J0evkZpzji4kO1bSVooyXh7cVpI2T4NMbnKIG4XCWnw1AyVNbrzYTxCRJKK1+P+Pkv3pqaNiEI9RNf2fX//+ZADR8lDn/80TE4BTyYuKMQkR9O/lQveYWDtj/KVDR/vsyCo+zV5dUEBgF0mAJrStsngRNkEViPdMB4wH3ptkBkq2wfVFy4mX+sZeWttJJuQnAJHJX/M9mtL2Lqfyclim+9P5/////80TE3xRCpu6eMgrR/XsyORTo0ilErKJv0740DD2IvsyLVo69xIUU7uouLeuGM47bm8uAowRy85QyLOQjHQNV3RRi55LMSWZRuCDXOWxiMYGKlpmTDXjCtpOIKASRiPP/80TE4RN6ZwI8ME1z51X////+6XurOjqq/W7XdSII3hBq1yXD/Z3EVbclIZEmy8HKySZvtwkOJIty01ZIuQxAEnPYUljH0HnD63u3i7G7RU3RiM5S4xnqeZAWyJtqz///80TE5heyuuK+SgtJ///1XVRWVCPcnNazSMue9LMz0MWivQiSiuh4YAEAREwD/TQQmTY35O4VkEQw5hSVjwnhjAyythokuq+7WtYkM1vG5P3HbGamLWYhUJnN70f/////80TE2hPyRwLeQMUR5vWTbGE+RylaFuwp2/oj7JbqVzGIYHoVqYIiAYl4NwDtF6aADc1tI+zvOpFLvKs2zo2ZfAocJkN3M8E6M/1Z7I6MJDC2QxHN0Uv////9aoiqiu7/80TE3RRCqu68Mgq0zPdq3R/ilNjnNvAzCCYRh0QQGAeWwqtxU8mF2DGpWv5TdCzJCLTUAQVC0Ggmjid1toBzDEtdzA3346E0b2byxbZDuE5xKSlJbMr////7PRSvY13/80TE3xQSvuqeMEWNWNZPVM1HOIu/QQZc9TZ7UyMl0crKV0KH2ptZwP0LIgW0xpRStMu3E8qKbMjYEtfE4BWLUQSGdBFHM7GkuZXfbBuoUSSZsX6f////lOh97uxSszz/80TE4RKCSvreMMsE6vVLr4+230b2fVhkDQvHYyATL7boHLE9pJTGCe0km25QVkljDSkmk2mQAohRbBKlZ8zS4YcBwVsDOlqFoDMGY4kDWO2OHN80E5v////Zty0KjEv/80TE6hXaYua8SYrxpOrNPezlhgBH7Jcl6MD4pAXLANWYNSACAVSnAJGYKB3eU3JFSXHTRN9kBJBddoATghIdTBrlGfJh39UvlC+EZpDLAFFwnp//76GIESFDewWadAr/80TE5RNCpwLeMMURIgAq0VQFIiMLDI8OEgAQkmZx96BM41RI+err8cuL3C9IMgWcVQGdA9/10KSLls29C4/oxQo92Ov81VNmNbrqRhu3JMzY2b9sPlJT////pXQQJYn/80TE6xYKhvK+SMT1Ld6PM6Rl1OcGRrLLXLtQcrrE6PHiyqVT19yfX4D7EHonhYRD9yBxVm6594iXkObqRm9IyyvTzo9yKcyuQTrGtd8IClveat////9FXqDsyvqlNb//80TE5RKBKvLeCYYYdiFIAQAdXYdc4Nk0yGsVpzQiECc6w9tIMb805qpNNvUVbLq5ZgXgTkg3NFDYCFxsCUm8gIgbmDTqpFsNzzIGsMYeiDrN+6KSb////rScijO7mer/80TE7hcqptn6YYtl9mmM7amZRLAl7aOVoyYrRkQMQqg0IhpHJqgTniohTvpncfTo4Dq2qnXUqP4odGAieYl2N6dLpOd4KNT5pvZypze82cfp4MZFGyKzPnPVv///9XX/80TE5BMaSwreMMT1K8hXiFVBkZXoMtVKuUd/91pzpuVgZo6FBdW6ZkOby727QPzJpysBBMaYxNDmsYe0YdjIHp7pRcoU6kInWcgo33/dS9tjaUDU3Bu6jnscxqf/////80TE6hWqTuq8SMUR16GtSt1t9KOSCCDjJYZIXKLrLUqXh2SN2yUa3AeVKEWGwWjSRcgQWG6KMeGd1qmr7k5JWhhaGK16Cb+up5/63iKtYYviUmv//5aHo72Z1cmv057/80TE5hZKtu6+SYTxuJFpNlJq1KiDxyKVUxIDVg9ztCkjm2QBQYbMkKM28hEgy8MAMAo6CYZFYlgrZUJJLT3KylvBQaGOqppyzyzr1LXKskgeii1pNv/kdk////+hCLP/80TE3xMqRwLeMMUslGFPysqDznJR6Iyhp/OdxCi3+SMJAtB1qHMBJFDwbPQ8qcEgAekk4eoMjKJkQfWFIEbTyZeubk0VX8JDVclEQTzHZSJdiGEKIR/82v////6JU5X/80TE5RJyRzL+QAWi3dKfXVFkGBJO5kJorMtnF5uUqqlUQgKTm8eA9WeMPdPNgwLNWTbGPXzijzUeP+6Vijisk0rML9mlJ58Wz3n9qrp/yZO2Wm8whv94B////+bYCdX/80TE7hfqSt6USYsRjEdDCxopyFe0Slm0bU1kvk1EAhcI2OVVypVDQYl6N4DGSsSFMZLObkWMrxXJlXrm7gkzZ9hlQKq2sN0miA6J5OpplI6uY6qzJebcjk////3fXVX/80TE4RNKSu6cYYpZNikuxUU3t2VRdibZat0uHwqo66qoQwAIXpQCqYo5/JUnI5qFiKPbnyo1EM+J0OUBsHgORc3PoceqcKFwAoqBzwmCgNqS09//zz0OW9wMmoZZqBL/80TE5hXKsvbeMEWo0pYYHFmpLHAUw8qmIRBHQwtYgkkiptCuwQPFRuQIQOvPKN6eUExAK4NmzBHpuL6Vi//xkMg1aU4IE0pZkMf7R75sHEa+zjV/dxJI////ljHHNT7/80TE4RPCRvreSMqwYkjhSya2Z0DG3+xftPHoPKXgyIOVmEMBiysyqB2nSyTQUkUb6KS6UkNQVe1hIi5pslRrJ6hXm8+gZDo69J2aJGxEiVMCNWI86rg////JP/nkz7v/80TE5RJYxu62MM0E/lA62Wjlku8uJUsNKvIQAeCCbnfWjfeSocV4oW7Fq6gyJa+qSCFKOB06W4br302XU67sMwHDA8hgvvFls6ADnye+zDrC2zC+Vi784yny////1nP/80TE7hcaSt6USEupOtE1dzo9bIVWWYzKgBCdKxKlVNcUhM06ilIyCC+0oB2NWafhKNrEki56Vj2cqIQ3REP6XjvTcvL3UYka05/r9m7f1v0oa6lyyZTXf5Ton///+5L/80TE5BKKSvK+MEVwO9FHxOec/XrWDEDlgoq6Qh9ttf5WRAGpsPbLBW020DJ0jXWuEG32h0mEB4rEigVqDQRqMvFw7N0ThtTPz31ozaKVkYhxhM1zdnd0f///9XU6Unv/80TE7BdyRtn0YYtkVKZqWSuzMdQgcOQ8yR/OuwnOJ0PftYdlQ/vjmkkA1GhO0CgSLFpJXFdFPISSN9dCLt203JbkgQbhkHZ1zsJah7J2ZHEHNlRYy13/z72jkoDxFS3/80TE4RNaRvK+ME2o4qGR0YeqocnvOOrVmFIgAHK4TSFlKV1VSw45f2zmCBIhqlV04cDWue4WP5MLxBV/CPqI/gUltNXSzN/8NDQcpHGJns3zGzJCs5f///1dS0schyv/80TE5hViSuocSYTtIYjKZEkkqTNMGMtplKx3rpzYqLDjKdUKMjCjQMgwajayVQRg9GOIMPm2IGE2y51smbbswtGZnrW1BbnO7Tva0bikK4MGzgJA4pP//xVzxCExwqP/80TE4xIROyLeCYYadrVC49MQUCQ2eMNPNtX5gQAUUnfdOGmjh7VVcuRhgXRKcQXxqBiw8FofLyu0uohiiDICvNH7Ws6/90Gzex9av8Dzufa6pYc8NmuMKpv+Jks/////80TE7RdiruKcYYr1+26ugWgMExLnOCMkFmJs1hU79s7VVlVHdxuLdfIUQMCD4rsVvi8V6MB9ipJYFViBHYnQvD4aaWk2ida7/lqqOY3Vw3yfJ51xT3UnOtSaOQKRlaL/80TE4hJhHuqMAkQcvnq/////7zatfej/yuvEbMS37aSkjoomlbV0MkFXWHTCfLk4I2ribRWUaTUje6OouLCkYg8PFz3M8oDMOhL9vLlPOxQ7uMEjgMoaGU//rLmGGAD/80TE6xgistn6YYVkEQo1wQa9jFFbroCre+YMqpYQAAMI5xFTOzec9IpESs0LMyeAiQnAsJw8yIhZCj5GSH35Nhcn9Mk1h8SQWhBpjE4dFtL4licsSR0nc8r59BRa////80TE3RPSnuH0SgVF/yxSBm0hzxScRG7DJA11ZLHU9WtTPs8alNX+NtaknZ+E0DpYAcAKLoUOhS0tCj25soaebmKxNR7zcrvDwtKGqmbmr65645ua2PGtczdzSaMv////80TE4BJJJvKcMMUI/ydkY0NufmUrdW4hxcN1TiRFXyb6tqWklG3AHwwoEOsFnDVtAZuLoWFgi4ZwhDKW2FNypf7c5LdAMrPnvWO6LyFmYKZTFBOf6f////5JXlcYxJv/80TE6RcKrtqSSEuonydS23Za/efMvPNJC0OkHPITaqqTYhlKu8MwYKcbFC/FIMeNZ4ik7FtTzWAx4OPOI0BPiHqidN9Q1q8mlI1Vr3mX3LxKvGrNeTjE9I4/+/W/////80TE3xM6Rw48QEWq/q90mISYtlf/O1XZXBkgQiQsQhGGEIdoljIhIMbYZaSLK500RQqNaRYXVVzgRCEeoggYKpoEVHjIjaOCpKxG53rNLs/vKKK7aH+7////9PVzN5//80TE5RRSwwo+MIdy7NrRVu4jJBH/2/jR35i8j9X5lgASLBcOq4VSUzZoi0wb2aaGdjgnOD6IKowTCTOZ2k+dutk3wKHXqVTTbmPOR7mHcEDDoQPa+TNT////u9Fg3I//80TE5hYCRu68eYq8RLIzUV1XRzoFK6lasidGzWkBx66oREICgl5WDZhmJ4QVBcoDp23KfApREJLBiqVMeTid1h5OYe+Vae/f/m77Kmsh+gxcarIXLZ+YRgB////5laT/80TE4RLqSuqcQMTxpHZ0p95egvUav4wSEQO+l1MiAFS4S2vtDLyxItXFk6bRuLF0rljrY9i26G4Xbrp9jV0DdtZpSHfsnN4W+p6yOyuhq9UqcJQoNYX/vEmL////2Vb/80TE6BV6puH8SYTxe4CrI1ERnI7OzFuyngDWLl7G9JNQYkfPxYNEClJ+uUDmz9LIJLt70hCAlOrOi0FusFIqgx0aY3KVUgcgrq2R76fOq1ovRCM/0Z6W///69DbyKln/80TE5RNyRvLcMEWoH6N76IRSIBSulN47r3/vRZUm0ttmQ0pie0lA6QscHLMs9GnRJDoNNLwylyOdMjJlXAlWtV6jV06NA44vBkE/2Z5HyHFigtlX3Mv////0PsyCKTz/80TE6hb6puKcYMVljM4wx8vKm7C7gNxVvg3yRWmv/q3oZkQkxpvi3ASSA6ohh0Ey0nqTFx2MuhZTG5+4GvrXC1wdRoiVE31f2QQOhiAzOIH2X/////kKGQKnM7cz1aH/80TE4RNqSvreMMq9eyMYKFvrndS3/rgZBSqqVQIAwF3WFwaC0QIRtk5kjABaqS6pTZUSmoKITjVJOluNa3ic4zMLlVNMBGKVeOZjxTIikSQDjlRxEl8QHqioT//+v6r/80TE5hTqSvreMMsNqV9iKdW2Na1mY6nmAorRTaGyVdj65k+quUckSkt+R0DyWWlLQWTU2uVlCMmU0yQG+FqyXMUr1TJfTqDfltMVtCVGlYyMMFO2j5Xft////vogQxH/80TE5RMaRwL+QEdtkrdXYmhQZ/x087M32/gxIZWEMwEAUjAXsl9RGWHl7USt5VlcgULAZUEYlIjJ0p0Dgdy9yO8eaYCx1KxttV5Hd/pdNbmpCMJjpRsy7/6lsDZQUCb/80TE6xciSurcSMtl17Nx82oUIrHhhalracBkvayEMwBDlghbPpPWUbazTmIFMakzZNAQkBMPoKhriNtHNjE6VWd+tMPCeT7ymo2S1ncI4qxweEI2K/EdV////6sqyCf/80TE4RLaovreMMUNY0ad7EWqLO85OZwVDbEUX361/FyUqqZSIyg6lAPjs0plu142AumkkkCI1rMWJOIBK8Sz015iBj61N09762/1SIA5gAKFMwn5r/////bzvbaaIWb/80TE6BTBIuKcCkwckQfcW+jFCz1iAqC4Sdrqt2MhGQqm6BjQWWYeamvkjNNUH6CSSrBxlSaWEcw+XWb7y7XM9tD9s7XPnvGY8eJlWyXtTLN3wL////lpfcBFmjjzPPT/80TE6BXaSuKUSMtlmR2WnkGm98zvSvmkD33DhjoUjoO8ZSEBklQ3APUCcBgelvWu2lq1fN1ZVJJYshZjfjrAkAJsSJqbQGIzUWyBBswUMiqZv6t/////QxVu7VvqqbT/80TE4xLSRvK2MEVwvaZt03e9EpZNxN3Hdap5UxEAoOqD1UDpPaAVJMFJp3J6asBMNqhUA5hV55TqPDhzu9DdsIWDUEEh0w6tJbey0UDYKIdHb6V////9FujhiGCIViT/80TE6hX6uu6+MEelpkqd6sQh1e+2/RWTZ0luGhFVvHJCAZlVfhSSATAFIkBE1iUyBQTtMuxKcVUVPLVPGtjPVFn341jSvbXAhBBpOtjdHa6oCVDCQqIxWeTWt////9H/80TE5RMKsvbeSEUMOGxs+jW2OcVj5lc4gogGFZ2Nr8Y5lKq6YzFJwnZHQPLEg2V+s9pRNd81qyl2IJMQSYncDK9c3nNTDrYo3f3RjSlONmKsiELos1f///96dCEJQzn/80TE6xWqpubUSMUNWjewNk9rIMs9sepNDT4FrrRCEQhelAJKJPfbEikTMc485P3QGnDEwoCMwmWnNxYHvibLb0cNzbzPndf3JfXaFEgSlGp5vZuTKX///5SFanS5gXP/80TE5xXaSvLcSIdtLtefdiDOqhy0L8zuVWP1Rx/TXSXLdjNHm55JgGxNhieJQmdFEUpEjKSCIsqp1RzBgAshl4Wr3CCRcKp8mcYqDKdA60eP+WyPf////SqTrpJqNIr/80TE4hLySvreSMUERktRkJOQVWlKVtfNREM2YQptlmMREQqkYA92ynQAr6B4xBjQi7WjxJPQQUTGLCiO2osjHO707QwpCx2Ke8P1U0UCQEUEMbIsJ3U3////NVFZKur/80TE6RWqpuq2MEWlyygtAh22b6DOXwLEqWRV4ReOJq2EQxKJnsmA+cROaSQNxhCqWEEi9t0suUTl3sVaRyRjoNe96xjh3q/dbsys56AgoRBChlXZAjuYr////7anId3/80TE5RQysv7eMMS9ohILfUx6ul5ShwrM+6XP3QklkgfuJgH6xpWilXeFRLHckofAwONGUmp0kn1OzjUUoTfSq7xrVOgHZTR6+jK2vRnd3YpDnd7a7Mqf///mTdFY33//80TE5xT6Ruq+MMUs9nykoOz39pd/17TrQ1V19bSRpJV3hz0c4QwHzB+zRFM7pl9cO9GIpnxRRpj2tXIs8bDFh3aHM2oa3FkIATdww8WE6G/oZc7R3///87mzK0znad7/80TE5hW6pvreSYRd6qivqgksEjfcC7MKkEykh9jdKrlFQgtPtuAdjqPBrUgYaYJPIokMwneqFCCZCWIy133zLYo3LfuJKr96Oe67O/22Y96wUfFt5d3KCjf///+Q8jv/80TE4hKiSwo8SYRbd+LLD5/aGOZLQvawXuuTUaJ0rcfP/aSGiqKw9DzBIJuQ+pZVg1xTWE4M0JSO702RcvOTozmlZMyc6eqa40hwdDnLZGkZxBf////1s07qhXmed3X/80TE6hWKTwI8MMtnPa28f/6/o+wjPsdxmBEAA0YPawpxVOamNTafiSxaajxOCgqcOCEoI8HHQkXZdUXNt31tSXCDdJ5OH2M7g0mo6BhXVlNpLN3MzBom////4JQ2QiL/80TE5hU6SvK+MEelOTBKd5H+ssoI2nsxi9E48QcBPHyOUR7G4bJekmA5GTyxSZikDjh5z0ge81t20on4jBTRTo5UY8IN7fZVstocQAcXIPjiH/9TGmoUSATRUutsVeL/80TE5BJypwIcMMq7VHaJz8eupxYyLV1KlFMAAgILginOcAdRrAzHDq5owVHYQMnBSIBDjNAu0gI6DxZmzFRzMqjhQ0jFfWzTNpI5k0DU8c4UWCK+jLRE////6aI1a23/80TE7RcySt6USE2pSqiq7s3V6OUd1u3pppJocjDPjPXLhTLCWp7JQJpcUBZeRZAhqlqt5em0DKAvaCbD1vuhFNfwQfOByzN2K23cieDgz4VCkq1if/xZIQqDTQfUWZP/80TE4xIZFv4+CYQ8ww+LBlxE+aapLI3KQwqTQgAAwthS9pxiFCWVaevWy13GEvF486x+LyiZAFBcrlHzRa1LTz2UPZ+eW8ZTzn7yjcLFv/a/m/aYubX///6P3Zqq5lb/80TE7Raart6USYUpcz3Zd6g7soC7bux8yUdQqp6CXFOw6tplQyFMnPZcA2IsQThFpPipPo0h4eMx7vTOepJCWZZx4uVdTEJF/vStYjM9DWtcZiCSNs/Z////+pHOjFb/80TE5RMZIv7eCkYUa9azfWqMjcXa90Q2ucjumIJsdMDVuDMyKEM6g5wIYRE/lakfosheJWfZoqDIHjRkLuzHhaMU8NGSj4TWme3ne3K3Lk7dKs13tVI23tGf/yMYF3D/80TE6xaSquacYYT1vNBWlZMkKoQVuNqUBLRgLkW4UiIER1hunbaWXFp378suPa46z7Q6vPC9olvoebWHHAyIYZzlUMoc8HadOMPrDzNWQZ0EFI/7E2////fmMdogoIX/80TE4xRaowL+MMVF0mRqMzCkfczOJKiayIlVuu1WQigiKJdlRGpJZNbcA8HnzrYJiKOv1r7jF626fbrmWbIyXWxZrKHIQ4e9QRGhjMrTMge5WI+3m/////M0TS1B/nD/80TE5BOxLuq8MkzAo3dWnSLIfTOnZclvfp6C1UUlu3RURJJey0DucEk0kCwYwhAwFEmu0uYTJAw2Ez9dq3dbb37F+tjBkw7++4RpVVHdbHICDGmb87HT////38eoGdj/80TE6BX6suacYMUNunXuiCI8J2R0BALR+KaDIVczy09HBuYm+jjVtsuw5ccmBHyYBpOePBB+Axgl+yBmeUU8a8tOIRYGJKNiIQDfP/jfSm+TdNKWI4tSFO8Z///+hpn/80TE4xPCoyr+MIc3SMdzFZBbPnR0M3uJ0ynmolDV1adSMgCBNZUA8Zx72lwmtjLk0yXEWukVbNI7LCTMLlj7pVKD8UNVYQsMCaa19S17WEp+LHGIMGqa69bdP///Tqj/80TE5xYyqvbeMIds9kRNk+pVmLsxFUHMV1sRS07ut19RJJsHFbWmUJRUTYT+Onzr3nMFeTcHszNBJ6dHsbN2Qj9Mc/kIDP0dzJFFoQmYekc6v3WqigBhJDA2EEFrZ/P/80TE4RNaRwY0MAWit////o3+cntyfNdAz2dHyNsToMfX/A5IBvq5JeadjcAnW4WYnqoXObBdSeHYOSed83y5ls7dxxM0yJ13jA2lDu93n7keJnMWWrU3Q7HVv///52z/80TE5hYSsureSgrw6WSrozt3u3+Od12KQgq6OOytt1MSCAcrw5cR9NY7t6htm+cVXQvcShRpILpoLJod9YrNqPpzWW2+Ruq8LTzVzZHcE6EFCDgQlq0VasUqf///7tr/80TE4BS6kvo8YYSbzgPfKflZG4vuhUXCvwvY5JZAy7CxCj+qyDQygJZSzbgEKI0sn8p5UmXqJyhCRInhS8MtIG1QkTOBxSU+gx9u9vtLHy47hRY8CitbLf/sXvGSjXv/80TE4BLqRxI+YYqu7yYieePFx1R+amDAeZTVmEUwCAKpwuUmkZVYeYKpVKDoYhcgErIKohgFYnJHE2X2BkIAxIYM24Ojv5sUcpydjEjQo6gUNQv1////+S0wymIiTKT/80TE5xYaouq8SIdt0lJOV9ZhLehvfXc51UQo5FOqu3ViCya04BNeLooAqy6jPla9CWDSls1NIQmMJdZyUTj5Gt0I3TL7i0LAQQ3cc769NvKOKUmzuR/+k8wkBSYieqr/80TE4RJJGvr+EYYYTLgms+4TLRTSMNgqDKEVmEJSCYFZpwCea1a1mwv2W4CqajrKR86JdiZGRCSmKMTiVkHvEe9OBjMre19k2eC4/tmRp1Mqnhn8PQqf///b6VvLsa3/80TE6hVKpua8SMUNRUkcpURVdyAYwVMbHyRfPeL4renatua0nG3APzlmA5eKfXnUcB5UpkLTOYUKYHtsUTxxyBimBgrzXvkt1dVIIq07kTytb////r7d0ok+t+72VpD/80TE5xPZKvK+YYaUMzWgbBNtRLF1qqhTMwCRXadA+3ZoUaahKj4QPTLI0YiQWYgeMFeGPfSTJWTziRRuxgMd5db3zFS13EWcTqZKWOXragv////1VbGnrd3ZiVlqjOz/80TE6hXyRu7eYYq9mcO9DDJW87k7OY5DuAmFB52SamQQIAHAg/2TwHWxOhkpXDw2UrTa/JvTcRMTZsTV2VYoIs6Zcphwcp5i58IEK7IhlyYnK1XbzBe9WG+HXap2tI//80TE5RIKRxI+MMrO/5cd////+Zw43fUA5eNytj7CtC9+nNsIocBnBgXam1ISQBno9EeV4V1WGLsZzFJ3WA928SdQNxyIpcSk0rvr4YKbLq+9Zei97i4B3AbMzEYM8jH/80TE7xbCuu7eMgT0GJcjiQRUm2o3////9dEZUy3z9dNipiJF8cYu1GaKGsbqtJyNwD/qETWuC9GoE7wDTFpVjLKuHZTmFITBlVMPVEk/BQby3nZEZ3O7qqWO6Oeiakb/80TE5xeista8esURP////7ETVFlY6mpoua/1G+ywoMvcIxWGkZdlRJHLJfbcBy9yVMF1AzNZCjqPS3tESJhrdic2kk+RZKlyw3/NvL1+MeZ4kCGNcOlEABf///9tfZj/80TE2xSiRuKwewRc5Do7oNo7rUzeDK3t3+w1TT/fj3q6J4rFVSJCCXk1AHsZ57Dk7OFn0TMpPMJYbMG2aZEL1SSLPvvW0aG0tXVyg6qtiCiFeZFBI052Ov////6VVr3/80TE2xN6SxI+SYpekujHRda6boI7+XepbiWGIQABiXhFTRmVo3JMqFC64ajgSZD2Eq6qjYNoABhZZCKgWYi5ttqTMZqg7J9ZbDOQcthY4vhDCmiBEqG++ciFVv///1T/80TE4BQaSy7+QEuLqYmuldkUiFBs5CMW87KFZn1ke4VWOHz0klamYwCBBrnD42Y1EJQtKPJ8DrNRKIAhWK+ORJasuEm9U+M2uWM/nIj/NbHfNR7hJTGzpYUxf///+bD/80TE4hJ6RvbeMUUk9k3akgI1u8zPp/+K0alJbggNZI2YdVauzS3bXARFsgQC0tWSVS2CJeEhlbMsDF/lQ75L7mhIJEtrAnstUcTIZ3NtUxiIdn9tf///+TUjKUrIVHT/80TE6xe6etqSSMWARHdpGZGT4c3Vt8sVBRWqRDJAwXolAPek6IS29G1qy5RhXTJBpRVIjElK4yoRR53Z5Z4hC92pAambj7lm2r1rscMujM2NFaGR2Wjf//5Ox6p51uT/80TE3xMqRu68MEeIkc7s1LOORkcB0Z9Hei0Z7rHn5Pmqi2EACBIYe5LI0CEGBT7UmwrprFGXLsymUWmM9QLuOLG0mK819yuIDZL/4V/ExqXXFrOj1REeqUR/////Tb//80TE5RMSRzb+QYpe+m+3r8d/W+u5JJDXhuqIUzKmmnY3AJWlwfyYCw8St6rqHIBb4VQyg72mpOY++VzCux17OtopMo1R8mTMw7znK2KEiaiysKfkMp7////5yKxFdtD/80TE6xZKnu7eSgS9QTUxUYqWEUa5AB0RnRezWduWYmxhNFX1E5gADSEHzXyu/vMj3WqxTtGArK6wSOhUy2Aa2XTI2Y1rDbslNZ11ZQT1Xp0KsoI59RCVKAuZmBPdeiP/80TE5BLSRua0SYUoFf///+/ru6t19zfJool9k3lb6J31guAQDWEHIZNRADGJVRkMEgZJ16AVNhdwphNeKNeLbNRcrN1emHJBK8dXqCbDM4sQruU44JzPBpuk4Jm2////80TE6xbKtwreYYR++nov5dNbt1kr1H45E1Ib1MS9uGMjQIF0pQCBRTwIHIX2cZVYaIAKJVzx5ZSpTWOpblaZclT+LN8OggLD+c/22nqlnsxb/Eih5w80KhId//zbnin/80TE4hQCRuY8ekS0ErnHXTDIIOsF4T3BhR4ok0n/pslgUgAcpHhMZ3Omany5IF6lALakgh6Fw5ixE9DkiHHMIBJYKoA9DkDcHGI0LpRIgxRBRMh2nDMYpCLpJFwky+X/80TE5RQyRuY8GkR84c6JFWYmqZJlhFMUTEzPk0tNjxeUcNx7DyMk147TjVY9zuz/qrb+o1/mSLupcxqNHOKOzi1LTSQQXL6JwuoGjonlOYmBruh/6B+jNf/MVIsbqoD/80TE5xSBHu7fSTAAAAAgoJS8DLQaKlYAMAPNHRwQAwM8vA1yvR4AIoOOAeOAwAtFjIy8N4ANBBdELnQ/B6lq+AQLAsJASGFkh8QCxVVSnMfwDQQb8gKRE6lBFFv/y8f/80TE6CTLBt4zjGgAVmo6i6oWkNm///C5oUFTJkZYfYZFGWIGFro53///4zogiiQ4ZY1IsXy8YmhdQP1MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TEpyCqqpVBk6ACVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TEdwAAA0gBwAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
+const authenticTapeAudio="data:audio/mpeg;base64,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6/KelQ9WNLyUG/xVA4BUvmRf7B37baU/5HlwVBFiBcBdg0yfI9RFj5j48G4QhC7DQukyTJOmXygMI3FcAPcJ0UYkBJojS5+T//NExOsWKwbOSJjkBEB+uHTkqBhgPBOFIQsRchpBRjv8gJsbjPjgNy4Rp6XVIorpK/6YrYiSArK1DUHlMzeY68yUl//zUgTGA7SumMMVSZBRYm21GSTmJRPOkdNVTEFN//NExOUTYkcmX0uIAkUzLjEwMSAoYmV0YSAzKVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExOok4uq8AZmYAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKkAAANIAcAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV";
 
 const tapeIndicator=$('recStatus'),tapePrompt=$('recPrompt');
 function tapeStatus(message){tapeIndicator.textContent=message;}
@@ -9037,8 +9377,8 @@ function fileToLabel(file){
 }
 function tapeClick(){
  if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
- if(!tapeSoundEnabled)return;
- try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=tapeAudioCtx||(tapeAudioCtx=new AC());if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(145,c.currentTime);o.frequency.exponentialRampToValueAtTime(75,c.currentTime+.055);g.gain.setValueAtTime(.017,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.065);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.07)}catch(e){}
+ if(tapeVolume===0)return;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=tapeAudioCtx||(tapeAudioCtx=new AC());if(c.state==='suspended')c.resume();const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(145,c.currentTime);o.frequency.exponentialRampToValueAtTime(75,c.currentTime+.055);g.gain.setValueAtTime(.017*tapeVolume,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.065);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.07)}catch(e){}
 }
 function stopTapeAudio(keepPosition=false){
  clearInterval(tapeAudioTimer);tapeAudioTimer=null;
@@ -9048,15 +9388,16 @@ function stopTapeAudio(keepPosition=false){
  $('tapeLevel').style.width='0%';
 }
 function startTapeAudio(resume=false){
- if(!tapeSoundEnabled)return;
+ if(tapeVolume===0)return;
  clearInterval(tapeAudioTimer);tapeAudioTimer=null;
  try{
   if(!tapeAudioPlayer){
    tapeAudioPlayer=new Audio(authenticTapeAudio);
    tapeAudioPlayer.preload='auto';
-   tapeAudioPlayer.volume=0.8;
+   tapeAudioPlayer.volume=tapeVolume;
    tapeAudioPlayer.loop=false;
   }
+  tapeAudioPlayer.volume=tapeVolume;
   if(!resume){try{tapeAudioPlayer.currentTime=0;}catch(e){}}
   const result=tapeAudioPlayer.play();
   if(result&&typeof result.catch==='function')result.catch(e=>console.warn('Cassette audio playback unavailable:',e));
@@ -9069,7 +9410,13 @@ function startTapeAudio(resume=false){
 }
 function tapeSpinning(on,reverse=false){for(const id of ['leftReel','rightReel']){$(id).classList.toggle('spinning',on);$(id).classList.toggle('fast',on&&reverse)}}
 function setTransport(key){for(const k of ['tapePlay','tapeRecord','tapeRew','tapePause'])$(k).classList.toggle('active',k===key)}
-function haltTape(msg='STOPPED',cancel=true){if(cancel&&tapeJob)tapeJob.cancelled=true;clearInterval(tapeTimer);tapeTimer=null;tapeJob=null;tapePaused=false;setTransport(null);tapeSpinning(false);stopTapeAudio();if(msg)tapeStatus(msg);}
+function haltTape(msg='STOPPED',cancel=true){
+ const job=tapeJob;
+ if(cancel&&job){job.cancelled=true;if(job.kind==='EAR')m.stopEarLoad();}
+ if(job?.kind==='EAR'){m.turbo=job.previousTurbo;carry=0;stopEarMonitor();}
+ clearInterval(tapeTimer);tapeTimer=null;tapeJob=null;tapePaused=false;
+ setTransport(null);tapeSpinning(false);stopTapeAudio();if(msg)tapeStatus(msg);
+}
 function animateTape(kind,onFinished){
  haltTape('',true);tapeClick();const job={kind,cancelled:false};tapeJob=job;tapePercent=0;tapeCounter();
  setTransport(kind==='LOAD'?'tapePlay':kind==='RECORD'?'tapeRecord':'tapeRew');tapeSpinning(true,kind==='REWIND');if(kind!=='REWIND')startTapeAudio();
@@ -9084,11 +9431,19 @@ function showTape(){
  $('tapeOverlay').classList.add('show');$('tapeOverlay').setAttribute('aria-hidden','false');document.body.classList.add('tape-open');
  setTapeLabel(tapeSource?.name||'NO CASSETTE');tapeStatus(tapeSource?'CASSETTE READY':'NO TAPE INSERTED');
  tapePrompt.textContent=tapeSource?'PRESS PLAY TO LOAD':'INSERT .P / ZIP • PLAY STARTS ROM LOAD';
- if(!tapeJob)tapeCounter(0);
+ // Preserve the stopped tape position when reopening the deck.
 }
 function hideTape(){haltTape('STOPPED');$('tapeOverlay').classList.remove('show');$('tapeOverlay').setAttribute('aria-hidden','true');document.body.classList.remove('tape-open');}
 function stageTape(src){
+ if(tapeJob)throw Error('Stop the cassette before inserting another program.');
  tapeSource=src;setTapeLabel(src.name);tapeStatus(src.kind==='binary'?'ZX81 PROGRAM IMAGE READY':'BASIC LISTING READY');tapePrompt.textContent='PRESS PLAY TO LOAD';tapeCounter(0);tapeClick();
+}
+// P81 contains the original cassette filename followed by the ordinary P payload.
+function normaliseEarImage(bytes,filename){
+ if(!/\.p81$/i.test(filename))return {bytes,tapeName:null};
+ const end=bytes.subarray(0,128).findIndex(v=>v&128);
+ if(end<0||end+1>=bytes.length)throw Error('P81 cassette filename is missing or incomplete');
+ return {bytes:bytes.subarray(end+1),tapeName:bytes.slice(0,end+1)};
 }
 async function chooseTapeFile(f){
  if(!f)return;
@@ -9121,6 +9476,7 @@ const quote=['KeyP',true];
 function romReadyForTape(){
  // When the user has entered LOAD "" themselves, preserve the processor,
  // variables and exact command sequence: a PLAY button only cues the tape.
+ if(m.earLoadActive)throw Error('Previous EAR transfer still waiting. Use BREAK or RESET first.');
  if(m.awaitingTapeLoad)return 'waiting';
  // We cannot safely type LOAD into a running game: start the ROM afresh.
  // Do not trust/directly inject a .P image into a fabricated CPU state.
@@ -9482,6 +9838,67 @@ function downloadTapeBytes(bytes,name){
  const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),7000);
 }
+// The audio monitor samples the very same pulse schedule, at original pitch.
+ // At high speed it plays bounded excerpts rather than speeding the audio
+ // into ultrasound. Audio failures never gate CPU progress.
+function stopEarMonitor(){
+ if(earMonitorNode){try{earMonitorNode.stop()}catch(e){}earMonitorNode=null;}
+ if(earMonitorGain){try{earMonitorGain.disconnect()}catch(e){}earMonitorGain=null;}
+ earMonitorNext=0;
+}
+function monitorEar(wave,fromT,toT){
+ if(!tapeVolume||toT<=fromT||!tapeAudioCtx||tapeAudioCtx.state!=='running')return;
+ try{
+  const c=tapeAudioCtx,rate=c.sampleRate;
+  if(earMonitorNext>c.currentTime+.04)return; // bounded queue, no CPU backpressure
+  const start=Math.max(fromT,toT-65000);
+  const n=Math.max(1,Math.floor((toT-start)*rate/3250000));
+  const buffer=c.createBuffer(1,n,rate),samples=buffer.getChannelData(0);
+  // AC-couple the logic waveform so silent gaps stay silent.
+  let last=0,filtered=0,peak=0;
+  for(let i=0;i<n;i++){
+   const input=wave.levelAt(start+Math.floor(i*3250000/rate));
+   filtered=.96*(filtered+input-last);last=input;
+   samples[i]=filtered*.32;peak=Math.max(peak,Math.abs(filtered));
+  }
+  const node=c.createBufferSource();node.buffer=buffer;
+  if(!earMonitorGain){earMonitorGain=c.createGain();earMonitorGain.connect(c.destination);}
+  earMonitorGain.gain.value=tapeVolume;
+  node.connect(earMonitorGain);
+  const at=Math.max(c.currentTime+.008,earMonitorNext);
+  node.start(at);earMonitorNext=at+buffer.duration;earMonitorNode=node;
+  $('tapeLevel').style.width=Math.min(100,Math.round(peak*100))+'%';
+ }catch(e){console.warn('EAR monitor unavailable:',e);stopEarMonitor();}
+}
+// Drive the whole machine, never cassette time alone. Return frame count for PERF.
+function advanceEarFrames(job,dt,now){
+ if(tapePaused)return 0;
+ const began=now(),before=m.cpu.tStates;
+ const speed=tapeSpeed;
+ m.turbo=speed!==1;
+ job.credit=speed===Infinity?0:Math.min(32,job.credit+dt*speed/20);
+ const limit=speed===Infinity?64:Math.min(32,Math.floor(job.credit));
+ let count=0;
+ while(count<limit&&(count===0||now()-began<10)&&m.earLoadActive){
+  m.tick();count++;
+ }
+ if(speed!==Infinity)job.credit=Math.max(0,job.credit-count);
+ if(count)monitorEar(job.wave,before,m.cpu.tStates);
+ tapePercent=Math.max(0,Math.min(100,100*(m.cpu.tStates-job.startT)/(job.endT-job.startT)));
+ // Virtual tape odometer: one count per second of nominal tape motion.
+ // Clamp to the actual scheduled tape end, never to a percentage.
+ tapeCounter(Math.floor(Math.max(0,Math.min(m.cpu.tStates,job.endT)-job.startT)/3250000));
+ if(!m.earLoadActive){
+  const complete=m.earLoadResult==='complete';
+  haltTape(complete?'ROM LOAD DONE':'ROM LOAD ABORTED',false);
+  if(complete){tapePrompt.textContent='RETURN TO ZX81 · TYPE RUN IF NEEDED';$('status').textContent='ZX81 ROM LOADED VIA EAR';}
+  else tapePrompt.textContent='CHECK ZX81 · USE BREAK OR RESET BEFORE RETRY';
+ }else if(m.cpu.tStates>job.endT+6500000){
+  haltTape('END OF TAPE · ROM STILL WAITING');
+  tapePrompt.textContent='USE BREAK OR RESET BEFORE RETRY';
+ }
+ return count;
+}
 function playCassette(){
  if(!tapeSource){tapeStatus('NO CASSETTE — CHOOSE A .P / ZIP FILE');tapeClick();return;}
  if(tapeJob){tapeStatus('TRANSPORT BUSY — STOP FIRST');return;}
@@ -9491,23 +9908,19 @@ function playCassette(){
  let mode;
  try{mode=romReadyForTape();}
  catch(err){tapeStatus('LOAD NOT STARTED');tapePrompt.textContent=err.message;return;}
- animateTape('LOAD',async()=>{
-  if(!m.awaitingTapeLoad)throw Error('ROM left LOAD before cassette arrived (PC=$'+m.cpu.pc.toString(16)+').');
+ try{
+  const filename=src.name.replace(/[^A-Z0-9 ]/g,' ').trim().slice(0,48)||'PROGRAM';
+  const image=normaliseEarImage(src.bytes,src.filename);
   m.memory.set16kExpansion(ram16);
-  const result=await m.services.media.mount(src.bytes,src.filename);
-  if(!result.ok)throw Error(result.message);
-  // Allow the ROM to finish its own LOAD and re-enable display/keyboard.
-  for(let i=0;i<120;i++)m.tick();
-  draw();
-  if(m.awaitingTapeLoad)throw Error('ROM is still waiting for tape input.');
-  let keyboardReads=0;
-  for(let i=0;i<15;i++){m.tick();keyboardReads+=m.activity.kbdReads;}
-  draw();
-  const pc=m.cpu.pc.toString(16).toUpperCase().padStart(4,'0');
-  tapeStatus('ROM LOAD DONE · PC $'+pc);
-  tapePrompt.textContent=keyboardReads>0?'KEYBOARD SCANNING · TYPE RUN IF NEEDED':'LOAD COMPLETE · CHECK PERF IF KEYS DO NOT RESPOND';
-  $('status').textContent='ZX81 ROM LOADED · '+(ram16?'16K':'1K')+' · '+(mode==='auto'?'COLD':'MANUAL')+' LOAD';
- });
+  m.tapeShelf.programs=[];m.tapeShelf.position=0;m.tapeShelf.cued=null;
+  const startT=m.cpu.tStates,endT=m.startEarLoad(image.bytes,image.tapeName||filename);
+  tapeJob={kind:'EAR',cancelled:false,mode,startT,endT,wave:m.earTransport,credit:0,previousTurbo:m.turbo};
+  tapePercent=0;tapeCounter(0);tapePaused=false;setTransport('tapePlay');tapeSpinning(true);
+  tapeClick(); // unlock monitor audio during user gesture
+  tapeStatus('READING CASSETTE VIA EAR...');
+  tapePrompt.textContent='ORIGINAL ROM LOAD · SPEED SELECTOR ACTIVE';
+ }catch(err){tapeStatus('LOAD NOT STARTED');tapePrompt.textContent=err.message;}
+
 }
 function recordCassette(){
  if(tapeJob){tapeStatus('TRANSPORT BUSY — STOP FIRST');return;}
@@ -9531,8 +9944,8 @@ function stopOrEject(){tapeClick();if(tapeJob){haltTape('TRANSFER CANCELLED');re
  tapeSource=null;setTapeLabel('NO CASSETTE');tapeStatus('CASSETTE EJECTED');tapePrompt.textContent='INSERT .P / ZIP • PLAY STARTS ROM LOAD';tapeCounter(0);
 }
 function pauseOrResume(){tapeClick();if(!tapeJob){tapeStatus('NOTHING TO PAUSE');return;}
- tapePaused=!tapePaused;setTransport(tapePaused?'tapePause':(tapeJob.kind==='RECORD'?'tapeRecord':tapeJob.kind==='LOAD'?'tapePlay':'tapeRew'));
- tapeSpinning(!tapePaused,tapeJob.kind==='REWIND');if(tapePaused){stopTapeAudio(true);tapeStatus('PAUSED')}else{if(tapeJob.kind!=='REWIND')startTapeAudio(true);tapeStatus('RESUMED')}
+ tapePaused=!tapePaused;setTransport(tapePaused?'tapePause':(tapeJob.kind==='RECORD'?'tapeRecord':(tapeJob.kind==='LOAD'||tapeJob.kind==='EAR')?'tapePlay':'tapeRew'));
+ tapeSpinning(!tapePaused,tapeJob.kind==='REWIND');if(tapePaused){stopTapeAudio(true);stopEarMonitor();tapeStatus('PAUSED')}else{if(tapeJob.kind==='EAR')tapeClick();else if(tapeJob.kind!=='REWIND')startTapeAudio(true);tapeStatus('RESUMED')}
 }
 $('btnTape').addEventListener('click',showTape);
 $('tapeClose').addEventListener('click',hideTape);
@@ -9541,13 +9954,31 @@ $('tapeFile').addEventListener('change',async e=>{const f=e.target.files?.[0];e.
 $('tapePlay').addEventListener('click',playCassette);
 $('tapeRecord').addEventListener('click',recordCassette);
 $('tapeStop').addEventListener('click',stopOrEject);
-$('tapeRew').addEventListener('click',()=>{if(!tapeSource){tapeStatus('NO TAPE TO REWIND');return;}animateTape('REWIND',()=>{tapeCounter(0);tapeStatus('TAPE REWOUND');tapePrompt.textContent='PRESS PLAY TO LOAD'})});
+$('tapeRew').addEventListener('click',()=>{if(tapeJob){tapeStatus('STOP FIRST');return;}if(!tapeSource){tapeStatus('NO TAPE TO REWIND');return;}animateTape('REWIND',()=>{tapeCounter(0);tapeStatus('TAPE REWOUND');tapePrompt.textContent='PRESS PLAY TO LOAD'})});
 $('tapePause').addEventListener('click',pauseOrResume);
-$('tapeSound').addEventListener('click',()=>{tapeSoundEnabled=!tapeSoundEnabled;$('tapeSound').textContent=tapeSoundEnabled?'SOUND ON':'MUTED';if(!tapeSoundEnabled)stopTapeAudio();else if(tapeJob&&!tapePaused&&tapeJob.kind!=='REWIND')startTapeAudio()});
-window.addEventListener('keydown',e=>{if(!$('tapeOverlay').classList.contains('show'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hideTape()}},true);
+$('tapeSpeed').addEventListener('input',e=>{
+ const i=Math.max(0,Math.min(3,Number(e.target.value)||0));
+ tapeSpeed=[1,4,16,Infinity][i];e.target.setAttribute('aria-valuetext',['Normal','4 times','16 times','Maximum'][i]);
+ if(tapeJob?.kind==='EAR')tapeJob.credit=0;
+ tapeClick();
+});
+$('tapeVolume').addEventListener('input',e=>{
+ const previous=tapeVolume;
+ tapeVolume=Math.max(0,Math.min(1,Number(e.target.value)/100));
+ $('tapeVolumeReadout').value=String(Math.round(tapeVolume*100));
+ if(tapeAudioPlayer)tapeAudioPlayer.volume=tapeVolume;
+ if(earMonitorGain)earMonitorGain.gain.value=tapeVolume;
+ if(tapeVolume===0){stopTapeAudio(true);stopEarMonitor();}
+ else if(previous===0&&tapeJob&&!tapePaused){
+  if(tapeJob.kind==='EAR')tapeClick();else if(tapeJob.kind!=='REWIND')startTapeAudio(true);
+ }
+});
+window.addEventListener('keydown',e=>{if(!$('tapeOverlay').classList.contains('show'))return;if(e.key==='Escape'){if(document.querySelector('.tape-zip-picker[open]'))return;e.preventDefault();e.stopImmediatePropagation();hideTape()}},true);
 // Block ordinary keys from reaching the ZX81 while the deck is open.
-window.addEventListener('keydown',e=>{if($('tapeOverlay').classList.contains('show')&&!$('workshopOverlay').classList.contains('show')&&e.key!=='Escape')e.stopImmediatePropagation()},true);
+window.addEventListener('keydown',e=>{if($('tapeOverlay').classList.contains('show')&&!$('workshopOverlay').classList.contains('show')&&e.key!=='Escape'&&!document.querySelector('.tape-zip-picker[open]'))e.stopImmediatePropagation()},true);
 
 
+// HMI-1: optional homebrew controller; must never change the emulated video or ROM.
+if(window.ZX81CustomKeysInstall){window.ZX81CustomKeysInstall({pressHardware,clearKeyQueue,keysNode:$('keyboard'),keyGuide:$('keyGuide')});}
 })();
-</script></body></html>
+</script><script src="hmi13-display.js"></script></body></html>
