@@ -1,0 +1,131 @@
+name: Publish authorized JaySoft ZX81 Fold 1.0
+on:
+  push:
+    branches: [release-v1.0-publication]
+    paths: ['.github/workflows/publish-v1.0.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-jaysoft-v1.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify transferred payload and create clean source snapshot
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = evosoundlight/JaySoft-ZX81-Fold
+          test "$GITHUB_REF_NAME" = release-v1.0-publication
+          old=1ea88cf2dcf131e76ee6071dcd2fce26b0f14332
+          p="$RUNNER_TEMP/release"
+          mkdir -p "$p"
+          test "$(find publication-payload -name 'apk.part*' | wc -l)" = 12
+          cat publication-payload/apk.part{00,01,02,03,04,05,06,07,08,09,10,11} > "$p/JaySoft-ZX81-Fold-1.0.apk"
+          cp publication-payload/JaySoft-ZX81-Fold-1.0-Source.zip "$p/"
+          cat > "$p/SHA256SUMS" <<'EOF'
+          0ebe64836584c62efe1c865c108f6a69c0839869998131a6492969e26bbf0572  JaySoft-ZX81-Fold-1.0.apk
+          08b9b9c565720bdd7408899a2e2a8c98ce8b8f940a89216b160dd4fdd367608f  JaySoft-ZX81-Fold-1.0-Source.zip
+          EOF
+          (cd "$p"; sha256sum -c SHA256SUMS)
+          test "$(git hash-object "$p/JaySoft-ZX81-Fold-1.0.apk")" = 9884d9cada30661f894504c945f8ebeeea5158f6
+          test "$(git hash-object "$p/JaySoft-ZX81-Fold-1.0-Source.zip")" = 2091a25fc544ebef14ad5bcc43771737ce82da26
+          python3 - "$p" <<'PY'
+          import pathlib,zipfile,sys,hashlib
+          p=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(p/'JaySoft-ZX81-Fold-1.0-Source.zip') as z:
+              names=z.namelist()
+              assert len(names)==85 and len(set(names))==85 and z.testzip() is None
+              assert all(not n.startswith('/') and '..' not in pathlib.PurePosixPath(n).parts and not any(x in pathlib.PurePosixPath(n).parts for x in ('.git','.github','docs')) for n in names)
+              manifest=dict((n,h) for h,n in (line.split('  ',1) for line in z.read('SOURCE-MANIFEST.sha256').decode().splitlines()))
+              assert set(manifest)==set(names)-{'SOURCE-MANIFEST.sha256'}
+              for n,h in manifest.items(): assert hashlib.sha256(z.read(n)).hexdigest()==h,n
+              print('PUBLIC SOURCE INVENTORY PASS 85 files')
+          with zipfile.ZipFile(p/'JaySoft-ZX81-Fold-1.0.apk') as z:
+              assert z.testzip() is None
+              b=z.read('lib/arm64-v8a/libzx81machine.so')
+              assert hashlib.sha256(b).hexdigest()=='ef980a3caf1425a3a8ac6e8044e245d9e31866e06476965ca24cc73d6d4b9386'
+          PY
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$old"
+          test -z "$(git ls-remote origin refs/tags/v1.0)"
+          if gh release view v1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; do not overwrite'; exit 1
+          fi
+          git config user.name "JaySoft release workflow"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --detach "$RUNNER_TEMP/source" "$old"
+          cd "$RUNNER_TEMP/source"
+          git rm -rf .
+          unzip -q "$p/JaySoft-ZX81-Fold-1.0-Source.zip"
+          sha256sum -c SOURCE-MANIFEST.sha256
+          git add -f .
+          git commit -m "JaySoft ZX81 Fold 1.0 — verified corresponding source"
+          new="$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD^)" = "$old"
+          test "$(git ls-tree -r --name-only HEAD | wc -l)" = 85
+          git push origin "$new:refs/heads/main"
+          printf '%s\n' "$new" > "$p/public-source-commit.txt"
+          echo "PUBLIC SOURCE SNAPSHOT PASS $new"
+      - name: Publish exact verified release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/release"
+          new="$(cat "$p/public-source-commit.txt")"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$new"
+          cat > "$p/RELEASE-NOTES.md" <<'EOF'
+          # JaySoft ZX81 Fold 1.0
+
+          A free, open-source, independent Sinclair ZX81 emulator for ARM64 Android devices, designed particularly for foldable screens and tablets.
+
+          - Native functional ZX81/Z80 machine with 16 KiB RAM and composite-derived video, including representative high-resolution software.
+          - Adjustable CRT display, programmable KustomKeys, DataKorder cassette loading/saving and integrated BASIC Workshop.
+          - Original native cassette soundbite, offline operation, no advertising, no accounts and no network permission.
+          - Official version 1.0 (version code 101), signed with the same certificate as the historical RC1.
+
+          ## Downloads
+          **JaySoft-ZX81-Fold-1.0.apk** — the accepted signed APK for ARM64, Android 8/API 26 or newer. Back up programs before updating or uninstalling. Extreme narrow layouts may squeeze key legends; performance and device compatibility can vary.
+
+          **JaySoft-ZX81-Fold-1.0-Source.zip** — matching corresponding source, exact ROM, native dependency, build scripts, original audio, licence notices and documentation. Independent clean-source verification reproduced the native library and all packaged assets exactly; a whole unsigned APK need not match the official signed APK.
+
+          **SHA256SUMS** — verify downloaded release files.
+
+          No games are bundled. GPL v2 or later for JaySoft contributions and the Open81 ROM, with original third-party notices retained. Independent and unofficial.
+
+          Persevere — you'll find it's worth it!
+          EOF
+          gh release create v1.0 --repo "$GITHUB_REPOSITORY" --target "$new" --title "JaySoft ZX81 Fold 1.0" --notes-file "$p/RELEASE-NOTES.md" --draft
+          gh release upload v1.0 "$p/JaySoft-ZX81-Fold-1.0.apk" "$p/JaySoft-ZX81-Fold-1.0-Source.zip" "$p/SHA256SUMS" --repo "$GITHUB_REPOSITORY"
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json assets,isDraft,tagName,targetCommitish > "$p/draft.json"
+          python3 - "$p" <<'PY'
+          import pathlib,json,sys,hashlib
+          p=pathlib.Path(sys.argv[1]);r=json.loads((p/'draft.json').read_text())
+          assert r['isDraft'] and r['tagName']=='v1.0'
+          expected={'JaySoft-ZX81-Fold-1.0.apk','JaySoft-ZX81-Fold-1.0-Source.zip','SHA256SUMS'}
+          assert {a['name'] for a in r['assets']}==expected
+          for a in r['assets']:
+              b=(p/a['name']).read_bytes()
+              assert a['size']==len(b),a
+              assert a['digest']=='sha256:'+hashlib.sha256(b).hexdigest(),a
+          print('PUBLIC DRAFT ASSET DIGESTS PASS')
+          PY
+          gh release edit v1.0 --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json isDraft,url,assets,tagName
+          test "$(git ls-remote origin refs/tags/v1.0 | cut -f1)" = "$new"
+          mkdir -p "$p/public-download"
+          for name in JaySoft-ZX81-Fold-1.0.apk JaySoft-ZX81-Fold-1.0-Source.zip SHA256SUMS; do
+            curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0/$name" -o "$p/public-download/$name"
+          done
+          (cd "$p/public-download"; sha256sum -c SHA256SUMS)
+          cmp "$p/SHA256SUMS" "$p/public-download/SHA256SUMS"
+          echo 'R04D PUBLIC RELEASE PASS exact authorized binary and source downloaded anonymously'
